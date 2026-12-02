@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d">
+  <title id="t">Change-data-capture connector architecture</title>
+  <desc id="d">PostgreSQL writes changes to its write-ahead log. A logical replication slot decodes them with wal2json. The CDC connector, a Kafka Connect task in Java, reads the changes, checkpoints its position (LSN), and publishes row-level changes to a Kafka topic for downstream analytics. After each checkpoint it advances the replication slot.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7a827c"/>
+    </marker>
+    <marker id="arrow-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c4701f"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fbfaf7"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <rect x="20.0" y="200" width="196" height="140" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="118.0" y="265.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a24">PostgreSQL</text>
+    <text x="118.0" y="299.0" text-anchor="middle" font-size="16" fill="#58635c">write-ahead log</text>
+    <path d="M216.0 270 L257.0 270" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="261.0" y="200" width="196" height="140" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="359.0" y="265.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a24">Replication slot</text>
+    <text x="359.0" y="299.0" text-anchor="middle" font-size="16" fill="#58635c">wal2json</text>
+    <path d="M457.0 270 L498.0 270" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="502.0" y="200" width="196" height="140" rx="16" fill="#fbeee0" stroke="#c4701f" stroke-width="3"/>
+    <text x="600.0" y="265.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a24">CDC connector</text>
+    <text x="600.0" y="299.0" text-anchor="middle" font-size="16" fill="#58635c">Kafka Connect · Java</text>
+    <path d="M698.0 270 L739.0 270" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="743.0" y="200" width="196" height="140" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="841.0" y="265.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a24">Kafka topic</text>
+    <text x="841.0" y="299.0" text-anchor="middle" font-size="16" fill="#58635c">row-level changes</text>
+    <path d="M939.0 270 L980.0 270" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="984.0" y="200" width="196" height="140" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="1082.0" y="265.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a24">Analytics</text>
+    <text x="1082.0" y="299.0" text-anchor="middle" font-size="16" fill="#58635c">downstream consumers</text>
+    <path d="M600.0 340 C600.0 500 359.0 500 359.0 344" fill="none" stroke="#c4701f" stroke-width="4" marker-end="url(#arrow-hot)"/>
+    <text x="479.5" y="505" text-anchor="middle" font-size="19" font-weight="700" fill="#c4701f" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">advance the slot after each checkpoint</text>
+    <text x="600.0" y="178" text-anchor="middle" font-size="19" font-weight="600" fill="#58635c">LSN checkpoints · throttled reads · JMX lag metrics</text>
+    <text x="60" y="650" font-size="18" fill="#58635c">Checkpointing lets the connector resume after a crash; advancing the slot keeps PostgreSQL from retaining old WAL.</text>
+  </g>
+</svg>

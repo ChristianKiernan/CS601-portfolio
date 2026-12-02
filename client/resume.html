@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Résumé of Christian Kiernan, software developer: experience, projects, education and skills, with a PDF download.">
+  <title>Resume | Christian Kiernan</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>document.documentElement.classList.add("js"); /* flags that JS is on, before first paint */</script>
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/layout.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+  <link rel="stylesheet" href="./src/styles/resume.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/CS601-portfolio/" class="logo">
+        <svg class="logo-mark" aria-hidden="true" focusable="false"><use href="/icons.svg#monogram"></use></svg>
+        <span class="logo-text">Christian Kiernan</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="icon-button menu-toggle" aria-expanded="false" aria-controls="nav-list">
+          <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="/icons.svg#menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="/icons.svg#close"></use></svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav-list" id="nav-list" role="list">
+          <li><a href="/CS601-portfolio/">Home</a></li>
+          <li><a href="/CS601-portfolio/journey.html">Journey</a></li>
+          <li><a href="/CS601-portfolio/resume.html" aria-current="page">Resume</a></li>
+          <li><a href="/CS601-portfolio/app/projects">Projects</a></li>
+          <li><a href="/CS601-portfolio/app/log">Learning Log</a></li>
+          <li><a href="/CS601-portfolio/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero resume-hero" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">Christian Kiernan</h1>
+        <ul class="resume-contact" role="list">
+          <li>
+            <a href="mailto:clkiernan1@gmail.com">
+              <img class="icon" src="./src/assets/icons/gmail.svg" alt="" width="16" height="16">clkiernan1@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/ChristianKiernan">
+              <img class="icon" src="./src/assets/icons/github.svg" alt="" width="16" height="16"><span class="contact-label">GitHub</span><span class="contact-url">github.com/ChristianKiernan</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/christian-kiernan-981269235/">
+              <img class="icon" src="./src/assets/icons/linkedin.svg" alt="" width="16" height="16"><span class="contact-label">LinkedIn</span><span class="contact-url">linkedin.com/in/christian-kiernan-981269235</span>
+            </a>
+          </li>
+        </ul>
+        <a class="button resume-download" href="/CS601-portfolio/files/Christian_Kiernan_Resume.pdf" download="Christian_Kiernan_Resume.pdf">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#download"></use></svg>Download Resume <span class="resume-download-meta">(PDF, 38 KB)</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="container resume">
+      <div class="resume-col">
+        <section class="resume-section ribbon-card tone-1" aria-labelledby="experience-title">
+          <h2 class="ribbon" id="experience-title">Experience</h2>
+          <div class="entries">
+            <article class="entry">
+              <header class="entry-header">
+                <div class="entry-title">
+                  <h3>Software Engineer Intern</h3>
+                  <p class="entry-org">SS&amp;C Intralinks · Waltham, MA</p>
+                </div>
+                <p class="entry-date"><time datetime="2026-06">Jun 2026</time> – <time datetime="2026-08">Aug 2026</time></p>
+              </header>
+              <ul class="entry-points">
+                <li>Built a PostgreSQL change-data-capture connector in Java on Kafka Connect, streaming row-level changes into Kafka for downstream analytics.</li>
+                <li>Wrote the replication engine from scratch (pgjdbc, wal2json) with LSN checkpointing for crash recovery and replication-slot advancing to limit WAL retention.</li>
+                <li>Throttled reads to 2,048 records or 500 ms to handle backpressure, stopped task restart loops, and exposed replication-lag metrics via JMX for Prometheus alerts.</li>
+                <li>Delivered data migrations across four environments (Dev to Prod) with SQL scripts and Redshift views that flatten nested JSON for BI reporting.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="resume-section ribbon-card tone-1" aria-labelledby="education-title">
+          <h2 class="ribbon" id="education-title">Education</h2>
+          <div class="entries">
+            <article class="entry">
+              <header class="entry-header">
+                <div class="entry-title">
+                  <h3>M.S. Software Development</h3>
+                  <p class="entry-org">Boston University · Boston, MA</p>
+                </div>
+                <p class="entry-date"><time datetime="2025-05">May 2025</time> – <time datetime="2026-12">Dec 2026</time></p>
+              </header>
+              <ul class="entry-points">
+                <li>Coursework: Information Structures with Python, Data Structures and Algorithms (Java), Object-Oriented Systems Analysis and Design, Advanced Programming Techniques (Java), Agile Software Development, Software Design Patterns, Database Design and Implementation.</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <header class="entry-header">
+                <div class="entry-title">
+                  <h3>B.S. Mathematics</h3>
+                  <p class="entry-org">University of Massachusetts Amherst · Amherst, MA</p>
+                </div>
+                <p class="entry-date"><time datetime="2019-09">Sep 2019</time> – <time datetime="2023-07">Jul 2023</time></p>
+              </header>
+              <ul class="entry-points">
+                <li>Coursework: Scientific Computing and Algorithms, Linear Algebra, Discrete Mathematics.</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <header class="entry-header">
+                <div class="entry-title">
+                  <h3>IBM Java Developer Professional Certificate</h3>
+                  <p class="entry-org">Coursera</p>
+                </div>
+                <p class="entry-date"><time datetime="2026-02">Feb 2026</time></p>
+              </header>
+              <ul class="entry-points">
+                <li>14-course program covering Java, Spring Boot, Docker, REST APIs and cloud deployment.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="resume-col">
+        <section class="resume-section ribbon-card tone-1" aria-labelledby="projects-title">
+          <h2 class="ribbon" id="projects-title">Projects</h2>
+          <div class="entries">
+            <article class="entry">
+              <header class="entry-header">
+                <div class="entry-title">
+                  <h3>URL Shortener</h3>
+                  <p class="entry-org"><a href="https://github.com/ChristianKiernan/url-shortener">github.com/ChristianKiernan/url-shortener</a></p>
+                </div>
+              </header>
+              <ul class="entry-points">
+                <li>RESTful service in Java 21, Spring Boot, PostgreSQL and Redis, with base-62 short codes and collision retries.</li>
+                <li>Cut p99 redirect latency by 61% by caching lookups in Redis, validated with k6 load tests.</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <header class="entry-header">
+                <div class="entry-title">
+                  <h3>Caching Proxy Server</h3>
+                  <p class="entry-org"><a href="https://github.com/ChristianKiernan/caching-proxy-server">github.com/ChristianKiernan/caching-proxy-server</a></p>
+                </div>
+              </header>
+              <ul class="entry-points">
+                <li>CLI HTTP proxy that forwards cache misses and serves cached responses, with optional disk persistence.</li>
+                <li>Covered caching, persistence and error handling with 21 unit tests (JUnit 5, Mockito).</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <header class="entry-header">
+                <div class="entry-title">
+                  <h3>Spaced Repetition Learning (open source)</h3>
+                  <p class="entry-org"><a href="https://github.com/HayesBarber/spaced-repetition-learning">github.com/HayesBarber/spaced-repetition-learning</a></p>
+                </div>
+              </header>
+              <ul class="entry-points">
+                <li>Contributed 3 features to a Python CLI for practicing data structures and algorithms.</li>
+                <li>Added 15 unit tests for the new features, keeping test coverage at 87%.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="resume-section ribbon-card tone-1" aria-labelledby="skills-title">
+          <h2 class="ribbon" id="skills-title">Skills</h2>
+          <dl class="skill-groups">
+            <div>
+              <dt>Languages</dt>
+              <dd>
+                <ul class="chip-list" role="list">
+                  <li class="chip">Java</li>
+                  <li class="chip">Python</li>
+                  <li class="chip">SQL</li>
+                  <li class="chip">JavaScript</li>
+                  <li class="chip">TypeScript</li>
+                  <li class="chip">HTML</li>
+                  <li class="chip">CSS</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Technologies</dt>
+              <dd>
+                <ul class="chip-list" role="list">
+                  <li class="chip">PostgreSQL</li>
+                  <li class="chip">MongoDB</li>
+                  <li class="chip">Redis</li>
+                  <li class="chip">Kafka</li>
+                  <li class="chip">Spring Boot</li>
+                  <li class="chip">React</li>
+                  <li class="chip">Docker</li>
+                  <li class="chip">Git</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <p>Open to backend &amp; full-stack roles · Graduating Dec 2026</p>
+      <ul class="social-links" role="list">
+        <li><a href="mailto:clkiernan1@gmail.com"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#mail"></use></svg><span class="visually-hidden">Email</span></a></li>
+        <li><a href="https://github.com/ChristianKiernan"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#github"></use></svg><span class="visually-hidden">GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/christian-kiernan-981269235/"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#linkedin"></use></svg><span class="visually-hidden">LinkedIn</span></a></li>
+      </ul>
+      <p><small>&copy; <span class="js-year">2026</span> Christian Kiernan</small></p>
+    </div>
+  </footer>
+</body>
+</html>

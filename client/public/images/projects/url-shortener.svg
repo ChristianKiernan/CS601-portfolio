@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d">
+  <title id="t">URL Shortener architecture</title>
+  <desc id="d">A client requests a short code from the Spring Boot API. The API looks the code up in Redis first; on a cache hit it redirects right away. On a miss it reads PostgreSQL, caches the result in Redis, then redirects.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7a827c"/>
+    </marker>
+    <marker id="arrow-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c4701f"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fbfaf7"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <rect x="60" y="255" width="220" height="130" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="170.0" y="315.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Client</text>
+    <text x="170.0" y="349.0" text-anchor="middle" font-size="19" fill="#58635c">browser or curl</text>
+    <rect x="450" y="235" width="300" height="170" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="600.0" y="303.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Spring Boot API</text>
+    <text x="600.0" y="337.0" text-anchor="middle" font-size="19" fill="#58635c">Java 21</text>
+    <text x="600.0" y="363.0" text-anchor="middle" font-size="19" fill="#58635c">base-62 short codes</text>
+    <rect x="890" y="70" width="260" height="140" rx="16" fill="#fbeee0" stroke="#c4701f" stroke-width="3"/>
+    <text x="1020.0" y="135.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Redis</text>
+    <text x="1020.0" y="169.0" text-anchor="middle" font-size="19" fill="#58635c">code → URL cache</text>
+    <rect x="890" y="430" width="260" height="140" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="1020.0" y="495.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">PostgreSQL</text>
+    <text x="1020.0" y="529.0" text-anchor="middle" font-size="19" fill="#58635c">source of truth</text>
+    <path d="M280 295 L446 295" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="363" y="282" text-anchor="middle" font-size="19" font-weight="600" fill="#58635c" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">GET /{code}</text>
+    <path d="M450 345 L284 345" fill="none" stroke="#c4701f" stroke-width="4" marker-end="url(#arrow-hot)"/>
+    <text x="367" y="378" text-anchor="middle" font-size="19" font-weight="700" fill="#c4701f" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">302 redirect</text>
+    <path d="M750 270 C810 240 830 170 886 150" fill="none" stroke="#c4701f" stroke-width="4" marker-end="url(#arrow-hot)"/>
+    <text x="800" y="200" text-anchor="end" font-size="19" font-weight="700" fill="#c4701f" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">1 · look up (hit)</text>
+    <path d="M750 370 C810 400 830 480 886 495" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="800" y="478" text-anchor="end" font-size="19" font-weight="600" fill="#58635c" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">2 · on a miss, read</text>
+    <path d="M1020 430 L1020 214" fill="none" stroke="#7a827c" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#arrow)"/>
+    <text x="1036" y="330" text-anchor="start" font-size="19" font-weight="600" fill="#58635c" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">3 · cache it</text>
+    <line x1="60" y1="560" x2="104" y2="560" stroke="#c4701f" stroke-width="4"/>
+    <text x="116" y="566" font-size="18" fill="#1f2a24">Cache hit: the fast path (p99 −61%)</text>
+    <line x1="60" y1="594" x2="104" y2="594" stroke="#7a827c" stroke-width="3"/>
+    <text x="116" y="600" font-size="18" fill="#1f2a24">Cache miss</text>
+    <text x="60" y="650" font-size="18" fill="#58635c">New links: POST /shorten makes a base-62 code, retries on a collision, and saves it in PostgreSQL.</text>
+  </g>
+</svg>

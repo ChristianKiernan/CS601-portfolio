@@ -1,0 +1,118 @@
+/*
+ * Design tokens: "Forest and copper" palette. Contrast ratios are WCAG 2.x,
+ * checked against the background each color is used on.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f6f5f1;            /* page canvas, warm off-white */
+  --surface: #ffffff;       /* cards, inputs */
+  --ink: #13261e;           /* header/footer bands, deep forest */
+
+  /* Text */
+  --text: #1f2a24;          /* 13.6:1 on --bg, 14.8:1 on --surface */
+  --muted: #58635c;         /* 5.7:1 on --bg, 6.3:1 on --surface */
+  --on-ink: #f3f1ea;        /* 14.0:1 on --ink */
+  --on-ink-muted: #c8d2cb;  /* 10.2:1 on --ink */
+
+  /* Lines */
+  --border: #e3e1da;        /* decorative card borders */
+  --border-strong: #7a827c; /* form inputs, 3.6:1 on --bg (non-text needs 3:1) */
+
+  /* Accent: copper */
+  --accent: #e0913f;          /* bright copper: button fills (dark text) and on --ink (6.3:1) */
+  --accent-hover: #d07f2c;
+  --on-accent: #13261e;       /* 6.3:1 on --accent, 5.1:1 on --accent-hover */
+  --accent-text: #9a4a0e;     /* dark copper for text on light: 5.7:1 on --bg, 6.3:1 on --surface */
+  --accent-text-hover: #7c3b0a; /* 7.7:1 on --bg */
+  --accent-soft: #fbeee0;     /* tinted hero band and chips; --accent-text is 5.5:1 on it */
+
+  /* Links: forest green, so copper is saved for buttons and highlights */
+  --link: #2f5d4a;          /* 6.9:1 on --bg, 7.5:1 on --surface, 6.0:1 at the strongest gradient glow */
+  --link-hover: #1e4234;    /* 10.2:1 on --bg */
+
+  --focus: var(--accent-text);
+
+  /*
+   * Tones: the colors ribbon cards cycle through (Journey stages, Résumé
+   * sections). Each --on-tone passes 4.5:1 on its tone.
+   */
+  --tone-1: #2f5d4a;              /* forest */
+  --on-tone-1: #ffffff;           /* 7.5:1 */
+  --tone-2: var(--accent);        /* copper */
+  --on-tone-2: var(--on-accent);  /* 6.3:1 */
+  --tone-3: #4a6b8a;              /* dusty blue */
+  --on-tone-3: #ffffff;           /* 5.6:1 */
+  --tone-4: var(--accent-text);   /* rust */
+  --on-tone-4: #ffffff;           /* 6.3:1 */
+
+  /* Status */
+  --success: #15803d;
+  --error: #b91c1c;           /* 6.5:1 on --surface */
+
+  /* Elevation (shadows tinted with --ink so they stay warm) */
+  --shadow-sm: 0 1px 2px rgb(19 38 30 / 0.06), 0 4px 12px -2px rgb(19 38 30 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(19 38 30 / 0.08), 0 12px 24px -6px rgb(19 38 30 / 0.16);
+  --shadow-ribbon: 0 10px 12px -10px rgb(19 38 30 / 0.5);  /* soft drop under a ribbon */
+  --shadow-curl: rgb(19 38 30 / 0.16);                     /* curved shadow under ribbon cards */
+  --glow: rgb(224 145 63 / 0.28); /* Home hero radial glow, copper */
+
+  /*
+   * Hero band gradient (.page-hero): copper fading to forest. Across the whole
+   * band --text is 11.9:1, --muted and --accent-text 5.0:1, --link 6.0:1.
+   */
+  --hero-start: #f8e3cc;   /* soft copper */
+  --hero-end: #dde9e1;     /* soft forest */
+
+  /*
+   * Page background washes: two soft radial glows over --bg (see layout.css).
+   * At their strongest point every text color still passes 4.5:1
+   * (--muted 5.0:1, --accent-text 4.9:1).
+   */
+  --bg-wash-warm: rgb(224 145 63 / 0.16);  /* copper, top left */
+  --bg-wash-cool: rgb(47 93 74 / 0.10);    /* forest, bottom right */
+
+  /* Spacing */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
+
+  /* Sizes */
+  --size-icon-md: 1.5rem;     /* 24px */
+  --width-prose: 48rem;       /* 768px, readable text column */
+  --width-page: 56rem;        /* 896px, single-column pages */
+  --width-resume: 72rem;      /* 1152px, the two-column résumé */
+  --width-container: 80rem;   /* 1280px */
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;      /* pills and circles */
+
+  /* Type */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-base: 1rem;    /* 16px */
+  --font-size-lg: 1.125rem;  /* 18px */
+  --font-size-xl: 1.25rem;   /* 20px */
+  --font-size-2xl: 1.5rem;   /* 24px */
+  --font-size-3xl: 1.75rem;  /* 28px */
+  --font-size-4xl: 2rem;     /* 32px */
+
+  --line-height-tight: 1.25; /* headings */
+  --line-height-base: 1.5;
+}

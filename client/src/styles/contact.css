@@ -1,0 +1,103 @@
+/* Contact page: one centered card with the form, then a row of direct links */
+
+/* Page layout */
+.contact-page {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-10);
+  padding-block: var(--space-12) var(--space-16);
+}
+
+.contact-card {
+  width: 100%;
+  max-width: 36rem;
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+}
+
+.contact-noscript {
+  margin: 0;
+}
+
+/*
+ * The form needs JS to send (no server action), so without JS only the
+ * <noscript> note and the direct links show.
+ */
+.contact-form {
+  display: none;
+}
+
+.js .contact-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.honeypot-field {
+  display: none !important;
+}
+
+/* Status (success / failure) */
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  margin-top: var(--space-5);
+}
+
+/* After success the form is gone, so the status is the whole card */
+.contact-form[hidden] + .form-status {
+  margin-top: 0;
+}
+
+.form-status:focus {
+  outline: none; /* focus is moved here by script only, to keep screen readers on it */
+}
+
+.form-status h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-xl);
+}
+
+.form-status p {
+  margin: 0;
+}
+
+.form-status-error {
+  padding: var(--space-3) var(--space-4);
+  color: var(--error);
+  border: 1px solid var(--error);
+  border-radius: var(--radius-sm);
+}
+
+/* Direct links */
+.contact-direct {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.contact-direct p {
+  margin: 0;
+}
+
+.contact-direct-lead {
+  color: var(--muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.contact-links .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.boston-time {
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}

@@ -1,0 +1,23 @@
+{
+  /*
+   * Node runs the .ts files directly (type stripping), so tsc only type-checks.
+   * erasableSyntaxOnly rules out TS features Node can't strip (enums, namespaces, parameter properties).
+   */
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "../shared"]
+}

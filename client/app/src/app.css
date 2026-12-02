@@ -1,0 +1,25 @@
+/*
+ * App-wide styles only the React app needs (page styles live in styles/).
+ * Everything else comes from the shared tokens/base/layout/components files.
+ */
+
+/*
+ * React renders inside #root; "contents" makes header/main/footer direct grid items of <body>,
+ * so layout.css's body grid (auto 1fr auto) keeps the footer at the bottom, as on the main pages.
+ */
+#root {
+  display: contents;
+}
+
+.app-page {
+  padding-block: var(--space-10) var(--space-16);
+}
+
+.noscript-note {
+  padding-block: var(--space-10);
+}
+
+/* The h1 receives focus after a route change (see Layout); no ring for that programmatic focus */
+.page-hero h1:focus {
+  outline: none;
+}

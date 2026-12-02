@@ -1,0 +1,6 @@
+{
+  "name": "portfolio-shared",
+  "private": true,
+  "description": "Types and validation shared by the React app (client/) and the API (server/)",
+  "type": "module"
+}

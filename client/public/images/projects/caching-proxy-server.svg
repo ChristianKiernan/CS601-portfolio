@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d">
+  <title id="t">Caching Proxy Server architecture</title>
+  <desc id="d">A client sends a request to the caching proxy. If the response is cached, the proxy serves it directly as a HIT. If not, it forwards the request to the origin server, stores the response in its cache, and returns it as a MISS. The cache can optionally be saved to disk.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7a827c"/>
+    </marker>
+    <marker id="arrow-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c4701f"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fbfaf7"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <rect x="60" y="235" width="220" height="130" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="170.0" y="295.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Client</text>
+    <text x="170.0" y="329.0" text-anchor="middle" font-size="19" fill="#58635c">any HTTP client</text>
+    <rect x="450" y="215" width="300" height="170" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="600.0" y="283.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Caching proxy</text>
+    <text x="600.0" y="317.0" text-anchor="middle" font-size="19" fill="#58635c">Java CLI</text>
+    <text x="600.0" y="343.0" text-anchor="middle" font-size="19" fill="#58635c">--port · --origin</text>
+    <rect x="920" y="235" width="230" height="130" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
+    <text x="1035.0" y="295.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Origin server</text>
+    <text x="1035.0" y="329.0" text-anchor="middle" font-size="19" fill="#58635c">the real API</text>
+    <rect x="470" y="470" width="260" height="130" rx="16" fill="#fbeee0" stroke="#c4701f" stroke-width="3"/>
+    <text x="600.0" y="518.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Response cache</text>
+    <text x="600.0" y="552.0" text-anchor="middle" font-size="19" fill="#58635c">in memory</text>
+    <text x="600.0" y="578.0" text-anchor="middle" font-size="19" fill="#58635c">optional disk persistence</text>
+    <path d="M280 275 L446 275" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="363" y="262" text-anchor="middle" font-size="19" font-weight="600" fill="#58635c" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">request</text>
+    <path d="M450 325 L284 325" fill="none" stroke="#c4701f" stroke-width="4" marker-end="url(#arrow-hot)"/>
+    <text x="367" y="358" text-anchor="middle" font-size="19" font-weight="700" fill="#c4701f" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">HIT or MISS</text>
+    <path d="M560 385 L560 466" fill="none" stroke="#c4701f" stroke-width="4" marker-end="url(#arrow-hot)"/>
+    <path d="M640 466 L640 389" fill="none" stroke="#c4701f" stroke-width="4" marker-end="url(#arrow-hot)"/>
+    <text x="548" y="436" text-anchor="end" font-size="19" font-weight="700" fill="#c4701f" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">HIT: serve cached</text>
+    <text x="652" y="436" font-size="19" font-weight="600" fill="#58635c" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">store response</text>
+    <path d="M750 275 L916 275" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="833" y="262" text-anchor="middle" font-size="19" font-weight="600" fill="#58635c" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">MISS: forward</text>
+    <path d="M920 325 L754 325" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="837" y="358" text-anchor="middle" font-size="19" font-weight="600" fill="#58635c" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">response</text>
+    <line x1="860" y1="520" x2="904" y2="520" stroke="#c4701f" stroke-width="4"/>
+    <text x="916" y="526" font-size="18" fill="#1f2a24">Cache hit: no trip to the origin</text>
+    <line x1="860" y1="554" x2="904" y2="554" stroke="#7a827c" stroke-width="3"/>
+    <text x="916" y="560" font-size="18" fill="#1f2a24">Cache miss</text>
+    <text x="60" y="650" font-size="18" fill="#58635c">Covered by 21 unit tests (JUnit 5, Mockito): caching, persistence and error handling.</text>
+  </g>
+</svg>

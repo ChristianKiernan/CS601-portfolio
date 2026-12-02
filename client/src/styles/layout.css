@@ -1,0 +1,243 @@
+/*
+ * Page frame, shared header/footer and layout helpers.
+ * Mobile first. Breakpoints: 37.5em (600px), 60em (960px).
+ */
+
+html {
+  scroll-padding-top: var(--space-4); /* breathing room above anchor targets */
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+
+  /* Soft copper glow top left, forest glow bottom right, fixed while scrolling */
+  background-image:
+    radial-gradient(60rem 40rem at 0% 0%, var(--bg-wash-warm), transparent 70%),
+    radial-gradient(60rem 40rem at 100% 100%, var(--bg-wash-cool), transparent 70%);
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: var(--width-container);
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-4), 5vw, var(--space-8));
+}
+
+main > section {
+  padding-block: var(--space-12);
+}
+
+/* Header (dark band) */
+.site-header {
+  --focus: var(--accent); /* bright copper ring stays visible on --ink */
+  position: relative;     /* anchors the mobile dropdown */
+  background-color: var(--ink);
+  color: var(--on-ink);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-height: 4rem;
+  padding-block: var(--space-2);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-right: auto; /* pushes the nav to the right */
+  color: var(--on-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--on-ink);
+}
+
+.logo:hover .logo-text {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+.logo-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* Square 44px hit area for the menu button */
+.icon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--on-ink);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.icon-button:hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+/* Nav */
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.nav-list a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  color: var(--on-ink-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-list a:hover {
+  color: var(--on-ink);
+  border-bottom-color: rgb(255 255 255 / 0.35);
+}
+
+.nav-list a[aria-current="page"] {
+  color: var(--on-ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+/* The menu button only exists for JS users under 600px (see below) */
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle .icon-close,
+.menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Under 960px the nav drops to its own full-width row */
+@media (width < 60em) {
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/*
+ * Under 600px with JS: hamburger + dropdown. Without JS the
+ * wrapped row above stays, so every link is still reachable.
+ */
+@media (width < 37.5em) {
+  .js .site-nav {
+    order: 0;
+    flex-basis: auto;
+  }
+
+  .js .menu-toggle {
+    display: inline-flex;
+  }
+
+  .js .nav-list {
+    display: none;
+  }
+
+  .js .menu-toggle[aria-expanded="true"] + .nav-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-2) var(--space-6) var(--space-4);
+    background-color: var(--ink);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+/* Footer (dark band) */
+.site-footer {
+  --focus: var(--accent);
+  padding-block: var(--space-8);
+  color: var(--on-ink-muted);
+  background-color: var(--ink);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer small {
+  color: inherit; /* base.css makes <small> --muted, too dark on --ink */
+}
+
+/* Phone: stacked and centered. Desktop: one row. */
+.site-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.social-links a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--on-ink);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: var(--radius-full);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.social-links a:hover {
+  color: var(--on-accent);
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.social-links .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (width >= 60em) {
+  .site-footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* Cluster: inline items that wrap */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}

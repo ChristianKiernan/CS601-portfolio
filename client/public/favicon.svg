@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="9" fill="#e0913f" />
+  <g fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- C: 270-degree arc around (15.5, 20), r = 7; starts top-right, sweeps counter-clockwise (sweep 0) the long way (large-arc 1) -->
+    <path d="M20.45 15.05A7 7 0 1 0 20.45 24.95" />
+    <!-- K: stem, then two arms meeting at the stem's middle -->
+    <path d="M25.5 13V27M31.5 13L26 20L31.5 27" />
+  </g>
+</svg>

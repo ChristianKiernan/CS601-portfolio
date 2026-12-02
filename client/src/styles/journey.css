@@ -1,0 +1,150 @@
+/*
+ * Journey page timeline. Each stage is a .ribbon-card (components.css) with
+ * the dates as its ribbon, colored by .tone-cycle.
+ * Phone/tablet: one column, rail on the left. From 960px: cards alternate
+ * left/right of a center rail, staggered by half a card.
+ */
+
+.journey {
+  padding-block: var(--space-12) var(--space-16);
+}
+
+/* Timeline (phone first) */
+.timeline {
+  --ribbon-h: 3rem;     /* matches .ribbon-card, so dots line up with the ribbons */
+  --dot: 1.75rem;
+  --rail-x: 0.875rem;   /* center of the rail from the list's left edge */
+  --rail-pad: 2.75rem;  /* space reserved left of the cards */
+
+  position: relative;
+  display: grid;
+  gap: var(--space-10);
+  max-width: var(--width-prose);
+  margin: 0;
+  padding: 0 0 0 var(--rail-pad);
+  list-style: none; /* base.css only resets <ul> */
+}
+
+/* The rail: one continuous line from the first dot down, fading out at the end */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--ribbon-h) / 2);
+  bottom: 0;
+  left: var(--rail-x);
+  width: 2px;
+  background: linear-gradient(var(--border) calc(100% - var(--space-16)), transparent);
+  transform: translateX(-50%);
+}
+
+.stage {
+  position: relative;
+  align-self: start;
+}
+
+/* Ring dot on the rail, level with the ribbon */
+.stage-rail {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--ribbon-h) / 2);
+  left: calc(var(--rail-x) - var(--rail-pad));
+  width: var(--dot);
+  height: var(--dot);
+  transform: translate(-50%, -50%);
+}
+
+.rail-dot {
+  width: 100%;
+  height: 100%;
+}
+
+.rail-dot circle {
+  fill: var(--bg);
+  stroke: var(--tone, var(--tone-1));
+  stroke-width: 5;
+}
+
+/* Most recent stage: filled */
+.rail-dot-current circle {
+  fill: var(--tone, var(--tone-1));
+}
+
+.stage h2 {
+  font-size: var(--font-size-lg);
+}
+
+/* Closing links */
+.journey-next {
+  max-width: var(--width-prose);
+  margin: var(--space-16) auto 0;
+  text-align: center;
+}
+
+.journey-next .cluster {
+  justify-content: center;
+}
+
+.journey-next h2 {
+  justify-content: center; /* .section-title is a flex row, so text-align can't center it */
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-2xl);
+}
+
+/* From 960px: alternating, staggered two-column timeline */
+@media (width >= 60em) {
+  .timeline {
+    --dot: 2rem;
+    --col-gap: var(--space-16);
+
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--col-gap);
+    row-gap: var(--space-8);
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-left: 0;
+  }
+
+  .timeline::before {
+    left: 50%;
+  }
+
+  /*
+   * Each stage spans two rows and the second starts one row down, so every
+   * card begins partway down the one before it, however many stages there are.
+   */
+  .stage {
+    grid-row: span 2;
+  }
+
+  .stage:nth-child(odd)  { grid-column: 1; }
+  .stage:nth-child(even) { grid-column: 2; }
+  .stage:nth-child(2)    { grid-row: 2 / span 2; }
+
+  /* Dots sit in the middle of the column gap */
+  .stage:nth-child(odd) .stage-rail {
+    left: auto;
+    right: calc(var(--col-gap) / -2);
+    transform: translate(50%, -50%);
+  }
+
+  .stage:nth-child(even) .stage-rail {
+    left: calc(var(--col-gap) / -2);
+  }
+
+  /* Left-hand cards: mirror the ribbon so its fold sits on the outer (left) side */
+  .stage:nth-child(odd) .ribbon-card {
+    margin-right: 0;
+    margin-left: var(--fold);
+  }
+
+  .stage:nth-child(odd) .ribbon {
+    margin: 0 calc(-1 * var(--card-pad)) var(--space-1) calc(-1 * (var(--card-pad) + var(--fold)));
+    border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  }
+
+  .stage:nth-child(odd) .ribbon::after {
+    right: auto;
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+}

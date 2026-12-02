@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cs50p",
+    "date": "2024-11-06",
+    "title": "Started Harvard's CS50P",
+    "note": "My first step into programming on my own: Python from the ground up, including functions, exceptions, unit tests and object-oriented code. About 110 hours over two months.",
+    "tags": ["Python", "Self-study"]
+  },
+  {
+    "id": "cs50x",
+    "date": "2025-01-07",
+    "title": "Harvard's CS50x",
+    "note": "Computer science fundamentals in C: memory, pointers and classic algorithms, then a first look at SQL and the web. About 63 hours.",
+    "tags": ["C", "Algorithms", "Self-study"]
+  },
+  {
+    "id": "cs50-web",
+    "date": "2025-03-04",
+    "title": "CS50 Web Programming",
+    "note": "Building web apps with Python, JavaScript and SQL. About 44 hours.",
+    "tags": ["Python", "JavaScript", "Self-study"]
+  },
+  {
+    "id": "algorithms-textbook",
+    "date": "2025-03-13",
+    "title": "Problem Solving with Algorithms and Data Structures",
+    "note": "Worked through the textbook's recursion, sorting, trees and graphs. About 51 hours.",
+    "tags": ["Algorithms", "Python", "Self-study"]
+  },
+  {
+    "id": "odin-foundations",
+    "date": "2025-03-27",
+    "title": "The Odin Project: Foundations and HTML/CSS",
+    "note": "Git, HTML and CSS basics, then intermediate layout with Flexbox and Grid. About 77 hours.",
+    "tags": ["HTML & CSS", "Self-study"]
+  },
+  {
+    "id": "odin-javascript",
+    "date": "2025-04-08",
+    "title": "The Odin Project: JavaScript",
+    "note": "The longest stretch of my self-study: objects, classes, modules, async code and testing, with a project for each. About 111 hours.",
+    "tags": ["JavaScript", "Self-study"]
+  },
+  {
+    "id": "odin-react",
+    "date": "2025-04-30",
+    "title": "The Odin Project: React",
+    "note": "Components, state, effects and routing. About 48 hours, which wrapped up about 525 hours of self-study.",
+    "tags": ["React", "JavaScript", "Self-study"]
+  },
+  {
+    "id": "ms-start",
+    "date": "2025-05",
+    "title": "Started my M.S. at Boston University",
+    "note": "Began the M.S. in Software Development, starting with Python data structures and then Java and backend design.",
+    "tags": ["M.S.", "Python", "Java"],
+    "link": { "label": "Read my journey", "href": "/CS601-portfolio/journey.html" }
+  },
+  {
+    "id": "ibm-java",
+    "date": "2026-02",
+    "title": "IBM Java Developer Professional Certificate",
+    "note": "Finished a 14-course program covering Java, Spring Boot, Docker, REST APIs and cloud deployment.",
+    "tags": ["Java", "Backend"]
+  },
+  {
+    "id": "ssc-internship",
+    "date": "2026-06",
+    "title": "Software Engineer Intern at SS&C Intralinks",
+    "note": "Built a change-data-capture connector in Java that streams PostgreSQL changes into Kafka.",
+    "tags": ["Java", "Backend", "Work"],
+    "link": { "label": "See my résumé", "href": "/CS601-portfolio/resume.html" }
+  },
+  {
+    "id": "portfolio-site",
+    "date": "2026-11",
+    "title": "Building this portfolio",
+    "note": "For Frontend Web Development: semantic HTML, hand-written responsive CSS, DOM scripting, and React with TypeScript for these app pages.",
+    "tags": ["M.S.", "HTML & CSS", "JavaScript", "React"],
+    "link": { "label": "View the code", "href": "https://github.com/ChristianKiernan/CS601-portfolio" }
+  }
+]

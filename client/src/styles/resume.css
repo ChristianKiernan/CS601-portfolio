@@ -1,0 +1,300 @@
+/*
+ * Résumé page and print styles. Each section is a .ribbon-card (components.css).
+ * Phone/tablet: one column. From 960px: Experience and Education on the wider
+ * left, Projects and Skills on the right.
+ */
+
+/* Hero: contact links in a centered row, download button below */
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.resume-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere; /* the long LinkedIn URL can't overflow a phone screen */
+}
+
+.resume-contact .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* On screen: short labels. The full addresses only appear in print. */
+.contact-url {
+  display: none;
+}
+
+.resume-hero .resume-download {
+  margin-top: var(--space-2); /* .page-hero zeroes child margins; a little extra air above the button */
+}
+
+.resume-download .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.resume-download-meta {
+  font-weight: 400;
+}
+
+/* Columns (phone first: one stack, in reading order) */
+.resume {
+  max-width: var(--width-page);
+  padding-block: var(--space-12) var(--space-16);
+}
+
+.resume-col {
+  display: grid;
+  align-content: start;
+  gap: var(--space-12); /* clears the curved shadow under the card above */
+}
+
+.resume-col + .resume-col {
+  margin-top: var(--space-12);
+}
+
+/* Cards size their insides by their own width, not the screen's (see Skills) */
+.resume-section {
+  container-type: inline-size;
+}
+
+.resume-section .ribbon {
+  font-size: var(--font-size-lg);
+}
+
+/* From 960px: wider main column, narrower side column */
+@media (width >= 60em) {
+  .resume {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: var(--space-10);
+    max-width: var(--width-resume);
+  }
+
+  .resume-col + .resume-col {
+    margin-top: 0;
+  }
+}
+
+/* Entries: stacked inside the card, divided by a hairline */
+.entries {
+  display: grid;
+}
+
+.entry + .entry {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+/* Title block left, dates right; on narrow screens the date wraps below */
+.entry-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-6);
+}
+
+.entry-title {
+  flex: 1 1 18rem; /* grows to fill, but wraps the date once it's under 18rem */
+}
+
+.entry h3 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.entry-org,
+.entry-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}
+
+.entry-date {
+  color: var(--accent-text);
+  font-weight: 600;
+  white-space: nowrap; /* "May 2025 – Dec 2026" stays on one line */
+}
+
+.entry-points {
+  margin-top: var(--space-3);
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.entry-points li + li {
+  margin-top: var(--space-1);
+}
+
+.entry-points li::marker {
+  color: var(--border-strong); /* quiet gray, so copper stays for the dates */
+}
+
+/*
+ * Links stand on their own lines, not inside sentences, so they skip the
+ * underline until hover or keyboard focus.
+ */
+.resume-contact a,
+.entry-org a {
+  text-decoration: none;
+}
+
+.resume-contact a:is(:hover, :focus-visible),
+.entry-org a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+/* Skills */
+.skill-groups {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.skill-groups dt {
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+
+.skill-groups dd {
+  margin: 0;
+}
+
+/* Label beside the chips once the card itself is wide enough */
+@container (width >= 28rem) {
+  .skill-groups > div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+/* Print: black on white, just the résumé */
+@media print {
+  /* High-contrast values for paper */
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --text: #000;
+    --muted: #333;
+    --border: #bbb;
+    --accent-text: #000;
+    --accent-soft: #fff;
+  }
+
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .resume-download,
+  .icon {
+    display: none !important;
+  }
+
+  body {
+    display: block;
+    font-size: 11pt;
+    background-image: none; /* no gradient on paper */
+  }
+
+  /* Use the full paper width (base.css caps paragraphs at 65ch on screen) */
+  main p {
+    max-width: none;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .page-hero {
+    padding: 0 0 12pt;
+    border-bottom: 1pt solid #000;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+
+  .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  /* On paper links can't be clicked, so show the real addresses */
+  .contact-label {
+    display: none;
+  }
+
+  .contact-url {
+    display: inline;
+  }
+
+  /* One column on paper */
+  .resume {
+    display: block;
+    padding-block: 12pt 0;
+  }
+
+  .resume-col {
+    display: block;
+  }
+
+  .resume-section + .resume-section,
+  .resume-col + .resume-col {
+    margin-top: 14pt;
+  }
+
+  /* Ribbon cards become plain sections with an underlined heading */
+  .ribbon-card {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .ribbon-card::after,
+  .ribbon::after {
+    display: none;
+  }
+
+  .resume-section .ribbon {
+    margin: 0 0 6pt;
+    padding: 0 0 2pt;
+    color: #000;
+    background: none;
+    border-bottom: 1pt solid #000;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 13pt;
+    text-align: left;
+    break-after: avoid;
+  }
+
+  /* Entries never split across pages */
+  .entry {
+    break-inside: avoid;
+  }
+
+  .entry + .entry {
+    margin-top: 8pt;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .chip {
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .chip:not(:last-child)::after {
+    content: ",";
+  }
+}

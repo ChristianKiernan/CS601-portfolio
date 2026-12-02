@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Christian Kiernan: send a message, or reach him by email, GitHub or LinkedIn.">
+  <title>Contact | Christian Kiernan</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>document.documentElement.classList.add("js"); /* flags that JS is on, before first paint */</script>
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/layout.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+  <link rel="stylesheet" href="./src/styles/contact.css">
+  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/contact-form.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/CS601-portfolio/" class="logo">
+        <svg class="logo-mark" aria-hidden="true" focusable="false"><use href="/icons.svg#monogram"></use></svg>
+        <span class="logo-text">Christian Kiernan</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="icon-button menu-toggle" aria-expanded="false" aria-controls="nav-list">
+          <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="/icons.svg#menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="/icons.svg#close"></use></svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav-list" id="nav-list" role="list">
+          <li><a href="/CS601-portfolio/">Home</a></li>
+          <li><a href="/CS601-portfolio/journey.html">Journey</a></li>
+          <li><a href="/CS601-portfolio/resume.html">Resume</a></li>
+          <li><a href="/CS601-portfolio/app/projects">Projects</a></li>
+          <li><a href="/CS601-portfolio/app/log">Learning Log</a></li>
+          <li><a href="/CS601-portfolio/contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1 id="page-title">Send me a message</h1>
+        <p>Questions, opportunities or just hello: I'll get back to you as soon as I can.</p>
+      </div>
+    </section>
+
+    <div class="container contact-page">
+      <div class="card card-static contact-card">
+        <noscript>
+          <p class="contact-noscript">
+            The form needs JavaScript to send. Please email me at
+            <a href="mailto:clkiernan1@gmail.com">clkiernan1@gmail.com</a> instead.
+          </p>
+        </noscript>
+
+        <form id="contact-form" class="contact-form" aria-labelledby="page-title">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name"
+                   required aria-describedby="name-error">
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email"
+                   required aria-describedby="email-error">
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="message">Message</label>
+              <span class="field-hint" id="message-count">0 / 2000</span>
+            </div>
+            <textarea id="message" name="message" rows="6"
+                      required minlength="20" maxlength="2000"
+                      aria-describedby="message-count message-error"></textarea>
+            <p class="field-error" id="message-error" hidden></p>
+          </div>
+
+          <!-- Honeypot: hidden from people and screen readers; bots tend to fill it in -->
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="form-website">Leave this field blank</label>
+            <input type="text" id="form-website" name="website" autocomplete="off" tabindex="-1">
+          </div>
+
+          <button type="submit" class="button button-block" id="send-button">Send</button>
+        </form>
+
+        <!-- Announces success or failure; also takes focus when the form is replaced -->
+        <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+      </div>
+
+      <section class="contact-direct" aria-labelledby="direct-title">
+        <h2 id="direct-title" class="visually-hidden">Other ways to reach me</h2>
+        <p class="contact-direct-lead">Or reach me directly:</p>
+        <ul class="contact-links" role="list">
+          <li><a class="button button-secondary" href="mailto:clkiernan1@gmail.com"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#mail"></use></svg>Email</a></li>
+          <li><a class="button button-secondary" href="https://github.com/ChristianKiernan"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#github"></use></svg>GitHub</a></li>
+          <li><a class="button button-secondary" href="https://www.linkedin.com/in/christian-kiernan-981269235/"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#linkedin"></use></svg>LinkedIn</a></li>
+        </ul>
+        <p class="boston-time" id="boston-time" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <p>Open to backend &amp; full-stack roles · Graduating Dec 2026</p>
+      <ul class="social-links" role="list">
+        <li><a href="mailto:clkiernan1@gmail.com"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#mail"></use></svg><span class="visually-hidden">Email</span></a></li>
+        <li><a href="https://github.com/ChristianKiernan"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#github"></use></svg><span class="visually-hidden">GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/christian-kiernan-981269235/"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#linkedin"></use></svg><span class="visually-hidden">LinkedIn</span></a></li>
+      </ul>
+      <p><small>&copy; <span class="js-year">2026</span> Christian Kiernan</small></p>
+    </div>
+  </footer>
+</body>
+</html>

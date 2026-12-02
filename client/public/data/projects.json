@@ -1,0 +1,66 @@
+[
+  {
+    "id": "url-shortener",
+    "title": "URL Shortener",
+    "kind": "Personal project",
+    "summary": "A RESTful URL shortener in Java and Spring Boot, with Redis caching for fast redirects.",
+    "tags": ["Java", "Backend"],
+    "tech": ["Java 21", "Spring Boot", "PostgreSQL", "Redis", "MockMvc", "k6"],
+    "highlights": [
+      "Designed a RESTful URL shortener service using Java 21, Spring Boot, PostgreSQL and Redis.",
+      "Devised a base-62 short-code strategy with collision retries, and enforced uniqueness with database constraints.",
+      "Wrote controller-layer integration tests with MockMvc and WebMvcTest, checking status codes, response schemas and error handling.",
+      "Reduced p99 response latency by 61% by caching redirect lookups in Redis, validated with k6 load tests."
+    ],
+    "repo": "ChristianKiernan/url-shortener",
+    "image": {
+      "thumb": "images/projects/url-shortener-thumb.png",
+      "full": "images/projects/url-shortener.svg",
+      "alt": "A client requests a short code from the Spring Boot API. The API looks the code up in Redis first; on a cache hit it redirects right away. On a miss it reads PostgreSQL, caches the result in Redis, then redirects.",
+      "width": 1200,
+      "height": 675
+    }
+  },
+  {
+    "id": "caching-proxy-server",
+    "title": "Caching Proxy Server",
+    "kind": "Personal project",
+    "summary": "A command-line HTTP proxy that caches responses, so repeat requests skip the origin server.",
+    "tags": ["Java", "CLI"],
+    "tech": ["Java", "JUnit 5", "Mockito"],
+    "highlights": [
+      "Built a CLI HTTP caching proxy that intercepts client requests, forwards cache misses and serves cached responses.",
+      "Implemented an in-memory cache with optional disk persistence and hit/miss detection to cut redundant upstream requests.",
+      "Structured a modular design with configurable origin server, port and cache behavior.",
+      "Validated reliability with 21 unit tests (JUnit 5, Mockito) covering caching, error handling, persistence and CLI behavior."
+    ],
+    "repo": "ChristianKiernan/caching-proxy-server",
+    "image": {
+      "thumb": "images/projects/caching-proxy-server-thumb.png",
+      "full": "images/projects/caching-proxy-server.svg",
+      "alt": "A client sends a request to the caching proxy. If the response is cached, the proxy serves it directly as a HIT. If not, it forwards the request to the origin server, stores the response in its cache, and returns it as a MISS. The cache can optionally be saved to disk.",
+      "width": 1200,
+      "height": 675
+    }
+  },
+  {
+    "id": "spaced-repetition-learning",
+    "title": "Spaced Repetition Learning",
+    "kind": "Open-source contribution",
+    "summary": "An open-source Python CLI for practicing data structures and algorithms with spaced repetition.",
+    "tags": ["Python", "CLI", "Open source"],
+    "tech": ["Python"],
+    "highlights": [
+      "Contributed 3 production features: a numbered queue, indexed removal and filtered history views.",
+      "Added 15 unit tests for the new features, keeping test coverage at 87%."
+    ],
+    "repo": "HayesBarber/spaced-repetition-learning",
+    "image": {
+      "thumb": "images/projects/spaced-repetition-learning-thumb.png",
+      "full": "images/projects/spaced-repetition-learning.svg",
+      "alt": "For each of three features: fork the repository and create a branch, build the feature in the Python CLI, add unit tests (15 in total), open a pull request, and get it reviewed and merged by the maintainer.",
+      "width": 1200,
+      "height": 675
+    }
+  }
+]

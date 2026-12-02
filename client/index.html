@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Christian Kiernan, software developer in Boston. Backend and full-stack work, M.S. in Software Development from Boston University (Dec 2026).">
+  <title>Christian Kiernan | Software Developer</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>document.documentElement.classList.add("js"); /* flags that JS is on, before first paint */</script>
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/layout.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+  <link rel="stylesheet" href="./src/styles/home.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/CS601-portfolio/" class="logo">
+        <svg class="logo-mark" aria-hidden="true" focusable="false"><use href="/icons.svg#monogram"></use></svg>
+        <span class="logo-text">Christian Kiernan</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="icon-button menu-toggle" aria-expanded="false" aria-controls="nav-list">
+          <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="/icons.svg#menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="/icons.svg#close"></use></svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav-list" id="nav-list" role="list">
+          <li><a href="/CS601-portfolio/" aria-current="page">Home</a></li>
+          <li><a href="/CS601-portfolio/journey.html">Journey</a></li>
+          <li><a href="/CS601-portfolio/resume.html">Resume</a></li>
+          <li><a href="/CS601-portfolio/app/projects">Projects</a></li>
+          <li><a href="/CS601-portfolio/app/log">Learning Log</a></li>
+          <li><a href="/CS601-portfolio/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-intro">
+          <p class="eyebrow">Hi, I'm</p>
+          <h1 id="hero-title">Christian Kiernan</h1>
+          <p class="hero-subtitle">Software Developer · M.S., Boston University (Dec 2026)</p>
+          <p class="hero-lead">
+            I build backend and full-stack systems where correctness and reliability matter.
+            Most recently, I built a Postgres change-data-capture connector to Kafka at SS&amp;C Intralinks.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="/CS601-portfolio/app/projects">View Projects</a>
+            <a class="button button-secondary" href="/CS601-portfolio/contact.html">Contact Me</a>
+          </div>
+          <p class="hero-resume">or <a href="/CS601-portfolio/resume.html">View my resume</a></p>
+        </div>
+
+        <aside class="card now-card" aria-labelledby="now-title">
+          <picture>
+            <source srcset="/images/headshot.webp" type="image/webp">
+            <img class="headshot" src="/images/headshot.jpg" width="480" height="480"
+                 alt="Christian Kiernan, smiling, in a navy blazer and checked shirt" decoding="async">
+          </picture>
+          <h2 class="section-title" id="now-title">Currently</h2>
+          <ul class="now-list" role="list">
+            <li>Finishing my M.S. with Frontend Web Development</li>
+            <li>Building this site: plain JS, React + TypeScript, Express API</li>
+            <li>Fresh off a software engineering internship at SS&amp;C Intralinks</li>
+            <li>Looking for backend &amp; full-stack roles</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <p>Open to backend &amp; full-stack roles · Graduating Dec 2026</p>
+      <ul class="social-links" role="list">
+        <li><a href="mailto:clkiernan1@gmail.com"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#mail"></use></svg><span class="visually-hidden">Email</span></a></li>
+        <li><a href="https://github.com/ChristianKiernan"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#github"></use></svg><span class="visually-hidden">GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/christian-kiernan-981269235/"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="/icons.svg#linkedin"></use></svg><span class="visually-hidden">LinkedIn</span></a></li>
+      </ul>
+      <p><small>&copy; <span class="js-year">2026</span> Christian Kiernan</small></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,220 @@
+/*
+ * Project list and detail page. The tag filter and results count are shared
+ * with the Learning Log, so they live in components.css.
+ */
+
+/* Filter and count, centered like the hero above them */
+.projects-page [role="group"],
+.projects-page .results-count {
+  text-align: center;
+}
+
+.projects-page .filter-list {
+  justify-content: center;
+}
+
+/* base.css caps <p> at 65ch, so center the boxes too, not just their text */
+.projects-page .filter-label {
+  margin: 0 auto var(--space-2);
+}
+
+.projects-page .results-count {
+  margin: var(--space-6) auto var(--space-8);
+}
+
+/* Card grid: 1 column on phones, 2 from 600px, 3 from 960px */
+.project-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (width >= 37.5em) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 60em) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project-grid > li {
+  display: flex; /* cards in a row share the tallest card's height */
+}
+
+.project-card {
+  position: relative; /* anchors the stretched link */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Thumbnail runs edge to edge across the top of the card */
+.project-thumb {
+  width: calc(100% + 2 * var(--space-6));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9; /* matches the 640 × 360 thumbnails */
+  margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-5);
+  object-fit: cover;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+}
+
+/* Keyboard focus on the title link shows on the whole card, which is the click target */
+.project-card:has(a:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+.project-card a:focus-visible {
+  outline: none;
+}
+
+.project-kind {
+  margin: 0;
+  color: var(--accent-text);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-card h2 {
+  margin: var(--space-2) 0 var(--space-3);
+  font-size: var(--font-size-xl);
+}
+
+.project-card h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project-card h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.project-card:hover h2 a {
+  color: var(--link);
+}
+
+.project-summary {
+  flex-grow: 1; /* pushes the tags to the bottom of the card */
+  margin: 0 0 var(--space-4);
+  color: var(--muted);
+}
+
+/*
+ * Detail page. Phone: everything stacks. From 960px: the diagram and
+ * "What I did" on the left, Tech and GitHub in a sidebar beside them,
+ * so nothing is very wide and the key facts are near the top.
+ */
+.project-detail {
+  display: grid;
+  gap: var(--space-12); /* clears the curved shadow under each ribbon card */
+  align-items: start;
+  max-width: var(--width-resume);
+}
+
+.project-main,
+.project-side {
+  display: grid;
+  gap: var(--space-12);
+}
+
+@media (width >= 60em) {
+  .project-detail {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: var(--space-10);
+  }
+
+  .project-detail > .back-link {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Diagram */
+.project-figure {
+  margin: 0;
+  padding: var(--space-3);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.project-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.project-figure figcaption {
+  margin-top: var(--space-3);
+  padding-inline: var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}
+
+/*
+ * "Open full size" only where the diagram is drawn small. From 1200px the left
+ * column gives it about 740px, wide enough to read in place.
+ */
+@media (width >= 75em) {
+  .figure-zoom {
+    display: none;
+  }
+}
+
+/* Ribbon cards */
+.project-detail .ribbon {
+  font-size: var(--font-size-lg);
+}
+
+.highlights {
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.highlights li + li {
+  margin-top: var(--space-2);
+}
+
+.highlights li::marker {
+  color: var(--border-strong); /* quiet gray, as on the résumé */
+}
+
+.back-link {
+  margin: 0;
+}
+
+/* GitHub stats (RepoStats) */
+.repo-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.repo-stats dt {
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}
+
+.repo-stats dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.repo-stats-note {
+  margin: 0;
+  color: var(--muted);
+}

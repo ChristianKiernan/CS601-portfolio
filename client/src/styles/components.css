@@ -1,0 +1,404 @@
+/*
+ * Pieces shared by several pages (and the React app): eyebrow, section headings,
+ * page hero band, buttons, cards, ribbon cards, tag filter, chips, form fields.
+ */
+
+/* Eyebrow: small copper label above a heading */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--accent-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: var(--space-8);
+  height: 2px;
+  background-color: currentColor;
+}
+
+/* Section title: a dark copper bar before the heading text (add the class to opt in) */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.section-title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 4px;
+  height: 1em;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-text);
+}
+
+/*
+ * Inner-page hero band: eyebrow + h1 + a line or two, centered.
+ * The container centers each child as a box; text-align alone can't,
+ * because base.css caps <p> at 65ch and .eyebrow is display: flex.
+ */
+.page-hero {
+  padding-block: var(--space-10);
+  background-image: linear-gradient(115deg, var(--hero-start), var(--hero-end));
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero > .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center; /* for lines that wrap */
+}
+
+.page-hero > .container > * {
+  margin-block: 0; /* the gap handles spacing; flex doesn't collapse margins */
+}
+
+.page-hero p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: var(--font-size-lg);
+  text-wrap: balance;
+}
+
+/* Centered eyebrow: a matching line on the right */
+.page-hero .eyebrow::after {
+  content: "";
+  width: var(--space-8);
+  height: 2px;
+  background-color: currentColor;
+}
+
+/* Buttons (the focus ring comes from :focus-visible in base.css) */
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-6);
+  color: var(--on-accent);
+  background-color: var(--accent); /* copper + dark text: 6.3:1 */
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button:hover {
+  color: var(--on-accent);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.button-secondary {
+  color: var(--text);
+  background-color: transparent;
+  border-color: var(--border-strong);
+}
+
+.button-secondary:hover {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--accent-text);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-block {
+  width: 100%;
+}
+
+/* Cards */
+.card {
+  padding: var(--space-6);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+/*
+ * Ribbon card: a white card topped by a colored .ribbon that overhangs the
+ * right edge and folds back behind it. The color comes from a .tone-N class
+ * or a .tone-cycle parent (tone 1 by default). The ribbon always shows on top
+ * (order: -1), so it can follow the heading in the HTML.
+ */
+.ribbon-card {
+  --card-pad: var(--space-6);
+  --fold: var(--space-4);
+  --ribbon-h: 3rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-right: var(--fold); /* room for the ribbon's overhang */
+  padding: 0 var(--card-pad) var(--card-pad);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+/* Curved shadow under the card */
+.ribbon-card::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -0.75rem;
+  height: 0.75rem;
+  background: radial-gradient(ellipse at top, var(--shadow-curl), transparent 70%);
+  pointer-events: none;
+}
+
+.ribbon-card > * {
+  margin: 0;
+}
+
+.ribbon {
+  order: -1;
+  position: relative;
+  display: block; /* not flex: flex would drop spaces between inline children */
+  max-width: none; /* base.css caps <p> at 65ch */
+  margin: 0 calc(-1 * (var(--card-pad) + var(--fold))) var(--space-1) calc(-1 * var(--card-pad));
+  padding: calc((var(--ribbon-h) - 1lh) / 2) var(--space-4);
+  color: var(--on-tone, var(--on-tone-1));
+  background-color: var(--tone, var(--tone-1));
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+  box-shadow: var(--shadow-ribbon);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  line-height: var(--line-height-base);
+  text-align: center;
+}
+
+/* The fold: a darker triangle tucked under the overhanging end */
+.ribbon::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: var(--fold);
+  height: var(--fold);
+  background-color: color-mix(in srgb, var(--tone, var(--tone-1)), black 30%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* Links in a card hug their text instead of stretching across the column */
+.ribbon-card > .text-link {
+  align-self: flex-start;
+}
+
+@media (width >= 37.5em) {
+  .ribbon {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* Tone cycle: children take tones 1–4 in turn (each sets --tone for its subtree) */
+.tone-cycle > :nth-child(4n + 1) { --tone: var(--tone-1); --on-tone: var(--on-tone-1); }
+.tone-cycle > :nth-child(4n + 2) { --tone: var(--tone-2); --on-tone: var(--on-tone-2); }
+.tone-cycle > :nth-child(4n + 3) { --tone: var(--tone-3); --on-tone: var(--on-tone-3); }
+.tone-cycle > :nth-child(4n + 4) { --tone: var(--tone-4); --on-tone: var(--on-tone-4); }
+
+/* Or pick one tone directly */
+.tone-1 { --tone: var(--tone-1); --on-tone: var(--on-tone-1); }
+.tone-2 { --tone: var(--tone-2); --on-tone: var(--on-tone-2); }
+.tone-3 { --tone: var(--tone-3); --on-tone: var(--on-tone-3); }
+.tone-4 { --tone: var(--tone-4); --on-tone: var(--on-tone-4); }
+
+/*
+ * Tag filter (FilterPanel in the React app): a row of pill toggle buttons.
+ * The selected one is solid forest, driven by aria-pressed, so what looks
+ * selected is exactly what screen readers announce as pressed.
+ * Shared by the project list and the learning log.
+ */
+.filter-label {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-button {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-4);
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-button:hover {
+  color: var(--link);
+  border-color: var(--link);
+}
+
+.filter-button[aria-pressed="true"] {
+  color: var(--on-tone-1);
+  background-color: var(--tone-1);
+  border-color: var(--tone-1);
+}
+
+/* "Showing 3 of 12 entries": a live region under the filter */
+.results-count {
+  margin: var(--space-6) 0 var(--space-4);
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}
+
+.error-text {
+  color: var(--error);
+}
+
+/* Chips (tags, skills) */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  color: var(--text);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+/*
+ * Text link with an arrow ("Read my journey →"). Underlined on hover only.
+ * The arrow is an inline-block so the underline skips it (a flex item would
+ * still get underlined). Write it with no space before the arrow:
+ *   <a class="text-link" href="...">Read my journey<span aria-hidden="true">→</span></a>
+ */
+.text-link {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.text-link span[aria-hidden] {
+  display: inline-block;
+  margin-left: var(--space-1);
+  transition: transform 0.15s ease;
+}
+
+.text-link:hover span[aria-hidden] {
+  transform: translateX(3px);
+}
+
+/* Back link: arrow on the left ("← All projects"), nudging left on hover */
+.text-link-back span[aria-hidden] {
+  margin: 0 var(--space-1) 0 0;
+}
+
+.text-link-back:hover span[aria-hidden] {
+  transform: translateX(-3px);
+}
+
+/* Cards that don't lift: a form shouldn't move under the cursor while you fill it in */
+.card-static:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Form fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums; /* digits don't jiggle while typing */
+}
+
+.field :is(input, textarea) {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field :is(input, textarea):hover {
+  border-color: var(--text);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+/*
+ * Set by the form scripts; the error text below the field carries the
+ * meaning, so color isn't the only signal. The inset shadow makes the
+ * border thicker without shifting the layout.
+ */
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.field-error {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--font-size-sm);
+}

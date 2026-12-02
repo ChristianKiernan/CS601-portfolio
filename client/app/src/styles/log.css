@@ -1,0 +1,202 @@
+/*
+ * Learning Log and Sign-in pages. One centered column: editor bar, filter, then
+ * one .ribbon-card per year (components.css), colored by .tone-cycle.
+ */
+
+/* One centered column for everything on the page */
+.log-page > * {
+  max-width: var(--width-prose);
+  margin-inline: auto;
+}
+
+/* Year cards */
+.log-years {
+  display: grid;
+  gap: var(--space-12); /* clears the curved shadow under the card above */
+  margin-top: var(--space-8);
+}
+
+.log-year .ribbon {
+  font-size: var(--font-size-lg);
+}
+
+.log-list {
+  margin: 0;
+  padding: 0;
+  list-style: none; /* base.css only resets <ul>; the dates already show the order */
+}
+
+.log-list > li {
+  padding-block: var(--space-5);
+}
+
+.log-list > li:first-child {
+  padding-top: var(--space-1); /* the card's gap already spaces it from the ribbon */
+}
+
+.log-list > li:last-child {
+  padding-bottom: 0;
+}
+
+.log-list > li + li {
+  border-top: 1px solid var(--border);
+}
+
+/* Entry */
+.log-entry {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (width >= 37.5em) {
+  .log-entry {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.log-date {
+  padding-top: 0.15em; /* lines up with the title's first line */
+  color: var(--accent-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.log-body h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+.log-body p {
+  margin: 0 0 var(--space-3);
+}
+
+.log-body .log-link {
+  margin: var(--space-3) 0 0;
+}
+
+/* Editing (signed in only): white panels with a copper top edge, so they read as tools, not entries */
+.editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.editor-bar p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.editor-status:empty {
+  display: none;
+}
+
+.editor-status {
+  margin-bottom: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface);
+  border-left: 4px solid var(--success);
+}
+
+.editor-status:focus {
+  outline: none; /* focused by script so screen readers read it; it's not interactive */
+}
+
+.log-form {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+  border-top: 3px solid var(--accent);
+}
+
+/* Editing an entry in place: the form sits inside the year card, so drop the card look */
+.log-list .log-form {
+  margin-bottom: 0;
+  padding: var(--space-5);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.log-form :is(h2, h3) {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+/* Two fields side by side from 600px (date + month checkbox, link text + address) */
+.field-row {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (width >= 37.5em) {
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start; /* labels line up even when one field has a hint below it */
+  }
+
+  .field-row .checkbox-field {
+    align-self: end; /* next to the date input, not its label */
+  }
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem; /* lines up with the date input next to it */
+}
+
+.checkbox-field input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--tone-1); /* forest, like the selected filter */
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.log-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.button-small {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.button-danger:hover {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+/* Sign-in page */
+.signin-card {
+  max-width: 26rem;
+}
+
+.signin-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.signin-card p:first-child {
+  margin-top: 0;
+}
