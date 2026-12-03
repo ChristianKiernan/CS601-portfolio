@@ -84,17 +84,29 @@ function setSending(isSending) {
     sendButton.textContent = isSending ? 'Sending…' : 'Send';
 }
 
+// Green circle with a check mark from the icon sprite (decorative)
+function createCheckBadge() {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'icon alert-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', `${import.meta.env.BASE_URL}icons.svg#check`);
+    svg.append(use);
+    return svg;
+}
+
 // Replaces the form with a thank-you message
 function showSuccess(name) {
     const heading = document.createElement('h2');
-    heading.className = 'section-title';
     heading.textContent = `Thanks, ${name}!`;
     const text = document.createElement('p');
     text.textContent = "Your message is on its way. I'll reply by email soon.";
 
     form.hidden = true;
-    status.className = 'form-status';
-    status.replaceChildren(heading, text);
+    status.className = 'form-status alert alert-success form-status-success';
+    status.replaceChildren(createCheckBadge(), heading, text);
     status.focus(); // the form is gone, so move focus to the message
 }
 
@@ -106,7 +118,7 @@ function showFailure(reason = "Sorry, your message couldn't be sent right now. P
     const text = document.createElement('p');
     text.append(`${reason} You can also email me at `, link, '.');
 
-    status.className = 'form-status form-status-error';
+    status.className = 'form-status alert alert-error';
     status.replaceChildren(text);
 }
 

@@ -10,6 +10,7 @@ import type { LogEntry } from '../../../../shared/types.ts';
 import { ApiRequestError, api } from '../api';
 import { useAuth } from '../auth/context';
 import FilterPanel from '../components/FilterPanel';
+import Icon from '../components/Icon';
 import LogEntryForm from '../components/LogEntryForm';
 import LogEntryItem from '../components/LogEntryItem';
 import PageHero from '../components/PageHero';
@@ -31,14 +32,17 @@ function groupByYear(entries: LogEntry[]): [string, LogEntry[]][] {
 // What the editor is doing: nothing, adding, or editing one entry
 type Mode = { type: 'idle' } | { type: 'adding' } | { type: 'editing'; id: string };
 
+// The result of the last editing action, shown in the editor bar
+type Message = { text: string; tone: 'success' | 'error' };
+
 export default function LearningLog() {
   const state = useFetch(LOG_URL, isLogList);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const { session, signOut } = useAuth();
   const [mode, setMode] = useState<Mode>({ type: 'idle' });
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState<Message | null>(null);
   const [focusTarget, setFocusTarget] = useState<string | null>(null); // element id to focus after a change
-  const statusRef = useRef<HTMLParagraphElement>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
   const canEdit = Boolean(session && api);
 
   // Move focus once React has rendered the change (e.g. back to the button that opened a form)
@@ -49,10 +53,16 @@ export default function LearningLog() {
     setFocusTarget(null);
   }, [focusTarget]);
 
-  // Shows a result message (read out by screen readers) and puts focus on it
-  function announce(text: string) {
-    setMessage(text);
+  // Shows a result message and puts focus on it
+  function announce(text: string, tone: Message['tone'] = 'success') {
+    setMessage({ text, tone });
     setFocusTarget('status');
+  }
+
+  // Opening a form clears the last result, so the bar goes back to "signed in"
+  function startMode(next: Mode) {
+    setMessage(null);
+    setMode(next);
   }
 
   /**
@@ -69,7 +79,7 @@ export default function LearningLog() {
       if (error instanceof ApiRequestError && error.status === 401) {
         signOut();
         setMode({ type: 'idle' });
-        announce('Your session expired, so nothing was saved. Sign in again to keep editing.');
+        announce('Your session expired, so nothing was saved. Sign in again to keep editing.', 'error');
         return;
       }
       throw error; // the form shows field errors and other failures
@@ -90,7 +100,7 @@ export default function LearningLog() {
     try {
       await withToken((token) => api!.deleteLogEntry(token, entry.id), `Deleted “${entry.title}”.`);
     } catch (error) {
-      announce(error instanceof Error ? `Couldn't delete: ${error.message}` : "Couldn't delete the entry.");
+      announce(error instanceof Error ? `Couldn't delete: ${error.message}` : "Couldn't delete the entry.", 'error');
     }
   }
 
@@ -100,23 +110,38 @@ export default function LearningLog() {
     setFocusTarget(opener);
   }
 
-  const editorBar = canEdit && (
+  /*
+   * One bar for editing: the last result (with role="status", focused after each
+   * action so screen readers read it), or "signed in" when there's nothing new.
+   * It stays after signing out or an expired session so that message still shows.
+   */
+  const editorBar = (canEdit || message) && (
     <div className="editor-bar">
-      <p>You're signed in as the editor.</p>
-      <div className="form-actions">
-        <button
-          type="button"
-          id="add-entry"
-          className="button"
-          onClick={() => setMode({ type: 'adding' })}
-          disabled={mode.type === 'adding'}
-        >
-          Add entry
-        </button>
-        <button type="button" className="button button-secondary" onClick={() => { signOut(); setMode({ type: 'idle' }); announce('Signed out.'); }}>
-          Sign out
-        </button>
+      <div className="editor-status" role="status" tabIndex={-1} ref={statusRef}>
+        {message && (
+          <p className={`alert alert-${message.tone}`}>
+            {message.tone === 'success' && <Icon id="check" className="icon alert-icon" />}
+            {message.text}
+          </p>
+        )}
       </div>
+      {canEdit && !message && <p>You're signed in as the editor.</p>}
+      {canEdit && (
+        <div className="form-actions">
+          <button
+            type="button"
+            id="add-entry"
+            className="button"
+            onClick={() => startMode({ type: 'adding' })}
+            disabled={mode.type === 'adding'}
+          >
+            Add entry
+          </button>
+          <button type="button" className="button button-secondary" onClick={() => { signOut(); setMode({ type: 'idle' }); announce('Signed out.'); }}>
+            Sign out
+          </button>
+        </div>
+      )}
     </div>
   );
 
@@ -160,7 +185,7 @@ export default function LearningLog() {
                                 type="button"
                                 id={`edit-${entry.id}`}
                                 className="button button-secondary button-small"
-                                onClick={() => setMode({ type: 'editing', id: entry.id })}
+                                onClick={() => startMode({ type: 'editing', id: entry.id })}
                               >
                                 Edit<span className="visually-hidden"> “{entry.title}”</span>
                               </button>
@@ -193,8 +218,6 @@ export default function LearningLog() {
       </PageHero>
       <div className="container app-page log-page">
         {editorBar}
-        {/* Results of editing actions; focused after each one so screen readers read it */}
-        <p className="editor-status" role="status" tabIndex={-1} ref={statusRef}>{message}</p>
         {content}
       </div>
     </>

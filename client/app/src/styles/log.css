@@ -100,13 +100,6 @@
   display: none;
 }
 
-.editor-status {
-  margin-bottom: var(--space-6);
-  padding: var(--space-3) var(--space-4);
-  background-color: var(--surface);
-  border-left: 4px solid var(--success);
-}
-
 .editor-status:focus {
   outline: none; /* focused by script so screen readers read it; it's not interactive */
 }

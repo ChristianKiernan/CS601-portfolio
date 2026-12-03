@@ -33,6 +33,10 @@
     <path d="M6 6l12 12" />
   </symbol>
 
+  <!-- Tabler Icons "check" (MIT) -->
+  <symbol id="check" viewBox="0 0 24 24">
+    <path d="M5 12l5 5l10 -10" />
+  </symbol>
 
 
   <!-- Tabler Icons "download" (MIT) -->

@@ -35,7 +35,7 @@
   --focus: var(--accent-text);
 
   /*
-   * Tones: the colors ribbon cards cycle through (Journey stages, Résumé
+   * Tones: the colors ribbon cards cycle through (Journey stages, Resume
    * sections). Each --on-tone passes 4.5:1 on its tone.
    */
   --tone-1: #2f5d4a;              /* forest */
@@ -48,7 +48,9 @@
   --on-tone-4: #ffffff;           /* 6.3:1 */
 
   /* Status */
-  --success: #15803d;
+  --success: #15803d;         /* 5.0:1 on --surface, 4.6:1 on --success-soft */
+  --on-success: #ffffff;
+  --success-soft: #eef7f0;    /* success message background */
   --error: #b91c1c;           /* 6.5:1 on --surface */
 
   /* Elevation (shadows tinted with --ink so they stay warm) */
