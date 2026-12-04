@@ -53,7 +53,7 @@ const fields = [
 
 // UI helpers
 function showError(field, message) {
-    field.input.setAttribute('aria-invalid', 'true'); // CSS styles [aria-invalid="true"]
+    field.input.setAttribute('aria-invalid', 'true');
     field.error.textContent = message;
     field.error.hidden = false;
 }
@@ -97,6 +97,21 @@ function createCheckBadge() {
     return svg;
 }
 
+// "← Back to the home page", shown under the result whether it was sent or not
+function createHomeLink() {
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '←';
+    const link = document.createElement('a');
+    link.className = 'text-link text-link-back';
+    link.href = import.meta.env.BASE_URL;
+    link.append(arrow, 'Back to the home page');
+    const paragraph = document.createElement('p');
+    paragraph.className = 'form-status-link';
+    paragraph.append(link);
+    return paragraph;
+}
+
 // Replaces the form with a thank-you message
 function showSuccess(name) {
     const heading = document.createElement('h2');
@@ -106,11 +121,11 @@ function showSuccess(name) {
 
     form.hidden = true;
     status.className = 'form-status alert alert-success form-status-success';
-    status.replaceChildren(createCheckBadge(), heading, text);
+    status.replaceChildren(createCheckBadge(), heading, text, createHomeLink());
     status.focus(); // the form is gone, so move focus to the message
 }
 
-// Shows an error (the server's reason when it gave one) with a mailto link as the fallback
+// Shows an error (reasoning provided by the server) with a mailto link as the fallback
 function showFailure(reason = "Sorry, your message couldn't be sent right now. Please try again.") {
     const link = document.createElement('a');
     link.href = `mailto:${EMAIL_ADDRESS}`;
@@ -118,8 +133,12 @@ function showFailure(reason = "Sorry, your message couldn't be sent right now. P
     const text = document.createElement('p');
     text.append(`${reason} You can also email me at `, link, '.');
 
-    status.className = 'form-status alert alert-error';
-    status.replaceChildren(text);
+    const alert = document.createElement('div');
+    alert.className = 'alert alert-error';
+    alert.append(text);
+
+    status.className = 'form-status'; // the form stays for a retry; the link sits below the error
+    status.replaceChildren(alert, createHomeLink());
 }
 
 /**
@@ -164,14 +183,9 @@ async function handleSubmit(event) {
 
     const name = fields[0].input.value.trim();
 
-    // Bots will fill the hidden field. Treats it as a success, but does not send the data
-    if (honeypot.value.trim() !== '') {
-        showSuccess(name);
-        return;
-    }
-
-    // Trimmed values; the honeypot is excluded
+    // Trimmed values, plus the honeypot: the server quietly drops messages that filled it in
     const data = Object.fromEntries(fields.map(({ input }) => [input.name, input.value.trim()]));
+    data.website = honeypot.value;
 
     setSending(true);
     status.replaceChildren(); // Clear an earlier error

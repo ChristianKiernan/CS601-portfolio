@@ -1,12 +1,10 @@
-/*
- * /app/login (the "Admin" nav link): sign in to edit the learning log.
-  * The learning log is a private part of the site, so it needs a password.
- */
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+// /app/login (the "Admin" nav link): sign in to edit the learning log.
+import { useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ApiRequestError, api } from '../api';
+import { ApiRequestError } from '../api';
 import { useAuth } from '../auth/context';
 import PageHero from '../components/PageHero';
+import { API_URL } from '../data';
 
 export default function SignIn() {
   const { session, signIn, signOut } = useAuth();
@@ -14,15 +12,6 @@ export default function SignIn() {
   const passwordRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-
-  // Keep this page out of search results
-  useEffect(() => {
-    const meta = document.createElement('meta');
-    meta.name = 'robots';
-    meta.content = 'noindex';
-    document.head.append(meta);
-    return () => meta.remove();
-  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,7 +36,7 @@ export default function SignIn() {
   }
 
   let content;
-  if (!api) {
+  if (!API_URL) {
     content = <p>Editing needs the API, and this build has no <code>VITE_API_URL</code>.</p>;
   } else if (session) {
     content = (

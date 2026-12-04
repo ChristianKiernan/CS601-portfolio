@@ -1,6 +1,6 @@
 /*
  * Server-side check of the contact form. Same rules as client/src/contact-form.js,
- * because anyone can skip the browser and POST to the API directly.
+ * (since users could theoretically skip the browser, and POST to the API directly).
  */
 import type { ContactRequest } from '../../shared/types.ts';
 

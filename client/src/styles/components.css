@@ -232,9 +232,7 @@
 
 /* Or pick one tone directly */
 .tone-1 { --tone: var(--tone-1); --on-tone: var(--on-tone-1); }
-.tone-2 { --tone: var(--tone-2); --on-tone: var(--on-tone-2); }
 .tone-3 { --tone: var(--tone-3); --on-tone: var(--on-tone-3); }
-.tone-4 { --tone: var(--tone-4); --on-tone: var(--on-tone-4); }
 
 /*
  * Tag filter (FilterPanel in the React app): a row of pill toggle buttons.

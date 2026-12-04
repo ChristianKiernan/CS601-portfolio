@@ -75,6 +75,15 @@
   margin: var(--space-3) 0 0;
 }
 
+/* "Back to the top ↑" under the last year; the arrow nudges up instead of right */
+.log-top {
+  margin-top: var(--space-10);
+}
+
+.text-link-top:hover span[aria-hidden] {
+  transform: translateY(-3px);
+}
+
 /* Editing (signed in only): white panels with a copper top edge, so they read as tools, not entries */
 .editor-bar {
   display: flex;

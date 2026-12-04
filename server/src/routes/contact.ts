@@ -1,5 +1,5 @@
 /*
- * POST /api/contact → validates and stores a message.
+ * POST /api/contact :validates and stores a message.
  * 201 on success, 400 with per-field errors, 429 when sending too often.
  */
 import { Router } from 'express';
@@ -12,8 +12,6 @@ import { validateContact } from '../validation.ts';
 const contactLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
-  standardHeaders: 'draft-8',
-  legacyHeaders: false,
   message: { error: 'Too many messages. Please try again in 15 minutes.' } satisfies ApiError,
 });
 

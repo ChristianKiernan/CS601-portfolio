@@ -1,13 +1,13 @@
 /*
  * /app/log: learning-log entries, newest first, grouped by year, with a tag filter.
- * This page owns the selected tag and shares it with FilterPanel (changes it) and
+ * This page owns the selected tag and shares it with FilterPanel (modifies it) and
  * the entry list (uses it). When the editor is signed in (AuthContext), it also
- * shows an "Add entry" form and Edit / Delete buttons on every entry.
+ * shows an "Add entry" form and Edit and Delete buttons for each entry.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { LogEntryInput } from '../../../../shared/logValidation.ts';
 import type { LogEntry } from '../../../../shared/types.ts';
-import { ApiRequestError, api } from '../api';
+import { ApiRequestError, createLogEntry, deleteLogEntry, updateLogEntry } from '../api';
 import { useAuth } from '../auth/context';
 import FilterPanel from '../components/FilterPanel';
 import Icon from '../components/Icon';
@@ -15,10 +15,10 @@ import LogEntryForm from '../components/LogEntryForm';
 import LogEntryItem from '../components/LogEntryItem';
 import PageHero from '../components/PageHero';
 import ResultsCount from '../components/ResultsCount';
-import { LOG_URL, isLogList, tagsByUse } from '../data';
-import { invalidate, useFetch } from '../hooks/useFetch';
+import { API_URL, LOG_URL, isLogList, tagsByUse } from '../data';
+import { useFetch } from '../hooks/useFetch';
 
-// Newest first, then grouped by year: [["2026", [...]], ["2025", [...]], ...]
+// Newest first, then grouped by year
 function groupByYear(entries: LogEntry[]): [string, LogEntry[]][] {
   const newestFirst = [...entries].sort((a, b) => b.date.localeCompare(a.date)); // ISO dates sort as text
   const groups = new Map<string, LogEntry[]>();
@@ -29,7 +29,7 @@ function groupByYear(entries: LogEntry[]): [string, LogEntry[]][] {
   return [...groups];
 }
 
-// What the editor is doing: nothing, adding, or editing one entry
+// State of what the editor is doing: nothing, adding, or editing one entry
 type Mode = { type: 'idle' } | { type: 'adding' } | { type: 'editing'; id: string };
 
 // The result of the last editing action, shown in the editor bar
@@ -43,7 +43,7 @@ export default function LearningLog() {
   const [message, setMessage] = useState<Message | null>(null);
   const [focusTarget, setFocusTarget] = useState<string | null>(null); // element id to focus after a change
   const statusRef = useRef<HTMLDivElement>(null);
-  const canEdit = Boolean(session && api);
+  const canEdit = Boolean(session && API_URL);
 
   // Move focus once React has rendered the change (e.g. back to the button that opened a form)
   useEffect(() => {
@@ -72,9 +72,8 @@ export default function LearningLog() {
    * @returns {Promise<void>} Resolves when done; rethrows errors other than an expired session.
    */
   async function withToken(change: (token: string) => Promise<unknown>, doneMessage: string) {
-    if (!session || !api) return;
     try {
-      await change(session.token);
+      await change(session!.token);
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 401) {
         signOut();
@@ -84,24 +83,31 @@ export default function LearningLog() {
       }
       throw error; // the form shows field errors and other failures
     }
-    invalidate(LOG_URL); // refetch the list (keeps showing the old one until the new arrives)
+    state.reload(); // keeps showing the old list until the new one arrives
     setMode({ type: 'idle' });
     announce(doneMessage);
   }
 
   const createEntry = (input: LogEntryInput) =>
-    withToken((token) => api!.createLogEntry(token, input), `Added “${input.title}”.`);
+    withToken((token) => createLogEntry(token, input), `Added “${input.title}”.`);
 
   const updateEntry = (id: string) => (input: LogEntryInput) =>
-    withToken((token) => api!.updateLogEntry(token, id, input), `Saved “${input.title}”.`);
+    withToken((token) => updateLogEntry(token, id, input), `Saved “${input.title}”.`);
 
   async function deleteEntry(entry: LogEntry) {
     if (!window.confirm(`Delete “${entry.title}”? This can't be undone.`)) return;
     try {
-      await withToken((token) => api!.deleteLogEntry(token, entry.id), `Deleted “${entry.title}”.`);
+      await withToken((token) => deleteLogEntry(token, entry.id), `Deleted “${entry.title}”.`);
     } catch (error) {
       announce(error instanceof Error ? `Couldn't delete: ${error.message}` : "Couldn't delete the entry.", 'error');
     }
+  }
+
+  // Back to the top: scroll up and put focus on the page heading
+  function backToTop(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    window.scrollTo({ top: 0 });
+    document.getElementById('page-title')?.focus({ preventScroll: true });
   }
 
   function cancel() {
@@ -206,6 +212,14 @@ export default function LearningLog() {
             </section>
             ))}
           </div>
+        )}
+
+        {shown.length > 0 && (
+          <p className="log-top">
+            <a className="text-link text-link-top" href="#page-title" onClick={backToTop}>
+              Back to the top<span aria-hidden="true">↑</span>
+            </a>
+          </p>
         )}
       </>
     );

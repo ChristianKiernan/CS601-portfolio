@@ -60,7 +60,7 @@ export default function LogEntryForm({ entry, headingLevel, onSave, onCancel }: 
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  const id = useId(); // unique ids, so several forms could never clash
+  const id = useId();
   const fieldId = (field: string) => `${id}-${field}`;
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
 
@@ -121,7 +121,6 @@ export default function LogEntryForm({ entry, headingLevel, onSave, onCancel }: 
       [errors[field] && fieldId(`${field}-error`), hints[field] && fieldId(`${field}-hint`)].filter(Boolean).join(' ') || undefined,
   });
 
-  // Plain helpers (not components), so React doesn't recreate them on every keystroke
   const errorText = (field: LogField) =>
     errors[field] ? <p className="field-error" id={fieldId(`${field}-error`)}>{errors[field]}</p> : null;
   const hint = (field: LogField) => <span className="field-hint" id={fieldId(`${field}-hint`)}>{hints[field]}</span>;

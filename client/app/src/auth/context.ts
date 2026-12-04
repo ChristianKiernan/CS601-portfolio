@@ -1,7 +1,4 @@
-/*
- * Sign-in state shared through Context, so any component can ask "is the editor
- * signed in?" without passing props down through every level.
- */
+// Sign-in state shared through Context
 import { createContext, useContext } from 'react';
 
 export type Session = { token: string; expiresAt: string };

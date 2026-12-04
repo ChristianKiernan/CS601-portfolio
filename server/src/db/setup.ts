@@ -1,9 +1,6 @@
 /*
- * npm run db:setup: creates the tables, then loads data from the front end's JSON files.
- * Safe to re-run. Projects are upserted by id (edit projects.json, re-run, done).
- * The learning log is only loaded into an EMPTY table: once it's edited on the site,
- * the database is the real copy, and re-running must not undo edits or revive deleted entries.
- * Contact messages are never touched.
+ * npm run db:setup: creates the tables and loads the front end's JSON files. Safe to re-run:
+ * projects are upserted, but the learning log only loads into an empty table
  */
 import { readFile } from 'node:fs/promises';
 import type { LogEntry, Project } from '../../../shared/types.ts';

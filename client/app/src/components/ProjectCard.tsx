@@ -1,12 +1,10 @@
 /*
  * One project in the list. The title link is stretched over the whole card (CSS ::after),
  * so the card is one big click target but only one link for keyboard and screen-reader users.
- * The thumbnail is a small PNG of the project's diagram; the full-size diagram, with a
- * proper description, is a separate page, distinct to each project.
  */
 import { Link } from 'react-router';
 import type { Project } from '../../../../shared/types.ts';
-import { assetUrl } from '../assetUrl';
+import { assetUrl } from '../data';
 
 type ProjectCardProps = {
   project: Project;
@@ -18,11 +16,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="card project-card">
       {image && (
-        /*
-         * alt="" on purpose: the card's title already names the project, and the diagram is
-         * described in full on the detail page. A second description would cause screen
-         * readers repeat it before every title in the list.
-         */
+        // alt="" on purpose: the title names the project; the detail page describes the diagram
         <img
           className="project-thumb"
           src={assetUrl(image.thumb)}

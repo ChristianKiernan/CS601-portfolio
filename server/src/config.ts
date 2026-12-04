@@ -1,7 +1,4 @@
-/*
- * Settings from environment variables (.env locally, the host's dashboard in production).
- * Fails fast with a clear message instead of a confusing error later.
- */
+// Settings from environment variables (.env locally, the host's dashboard in production).
 
 function required(name: string): string {
   const value = process.env[name];
@@ -18,10 +15,7 @@ export const config = {
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
-  /*
-   * Editing the learning log (npm run set-password fills both in). Without them the
-   * public routes still work; sign-in and edits answer 503.
-   */
-  adminPasswordHash: process.env.ADMIN_PASSWORD_HASH || null,
-  tokenSecret: process.env.TOKEN_SECRET || null,
+  // Both written by npm run set-password
+  adminPasswordHash: required('ADMIN_PASSWORD_HASH'),
+  tokenSecret: required('TOKEN_SECRET'),
 };

@@ -1,7 +1,6 @@
 /*
  * Small signed tokens (the same idea as a JWT): "<payload>.<signature>", both base64url.
- * The payload says who and until when; the HMAC signature, made with TOKEN_SECRET,
- * proves the server issued it, so changing the payload breaks the signature.
+ * The HMAC signature (made with TOKEN_SECRET) confirms it was issued by the server.
  */
 import { createHmac, timingSafeEqual } from 'node:crypto';
 

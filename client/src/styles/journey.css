@@ -64,11 +64,6 @@
   stroke-width: 5;
 }
 
-/* Most recent stage: filled */
-.rail-dot-current circle {
-  fill: var(--tone, var(--tone-1));
-}
-
 .stage h2 {
   font-size: var(--font-size-lg);
 }

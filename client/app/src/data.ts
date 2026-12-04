@@ -1,7 +1,6 @@
 /*
- * Where the app's data comes from, and runtime checks for it.
- * With VITE_API_URL set (client/.env.local, or the deploy build) the app reads the API;
- * without it, the same data from static JSON files, so the site works with no server.
+ * Where the app's data comes from, and runtime checks for it. With VITE_API_URL set the app
+ * reads the API; without it, the same data from static JSON, so the site works with no server.
  */
 import type { LogEntry, Project } from '../../../shared/types.ts';
 
@@ -9,6 +8,9 @@ export const API_URL: string | undefined = import.meta.env.VITE_API_URL || undef
 
 export const PROJECTS_URL = API_URL ? `${API_URL}/api/projects` : `${import.meta.env.BASE_URL}data/projects.json`;
 export const LOG_URL = API_URL ? `${API_URL}/api/log` : `${import.meta.env.BASE_URL}data/learning-log.json`;
+
+// A path inside public/ (e.g. "images/a.svg") with the site's base path, which Vite doesn't add in JSX
+export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === 'string');

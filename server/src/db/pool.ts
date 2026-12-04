@@ -1,7 +1,6 @@
 /*
- * One shared connection pool. Every query goes through query(), always with
- * $1, $2... placeholders: values are sent separately from the SQL, so user
- * input can never change the query (no SQL injection).
+ * One shared connection pool. Every query uses $1, $2... placeholders: values are sent
+ * separately from the SQL to avoid SQL injection
  */
 import pg from 'pg';
 import { config } from '../config.ts';

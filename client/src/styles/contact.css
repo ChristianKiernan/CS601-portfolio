@@ -62,6 +62,11 @@
   margin: 0;
 }
 
+/* "← Back to the home page" under the result */
+.form-status .form-status-link {
+  margin-top: var(--space-4);
+}
+
 /* The thank-you message replaces the form, so it's a larger, centered alert */
 .form-status-success {
   display: grid;

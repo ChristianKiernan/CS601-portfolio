@@ -1,7 +1,4 @@
-/*
- * One icon from the shared sprite (public/icons.svg). Decorative: hidden from screen readers.
- * The main pages write "/icons.svg" and Vite adds the base; in JSX we add it ourselves.
- */
+// One decorative icon from the shared sprite (public/icons.svg), hidden from screen readers.
 type IconProps = {
   id: string;
   className?: string;

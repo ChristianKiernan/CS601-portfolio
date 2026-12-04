@@ -35,7 +35,6 @@ export default function LogEntryItem({ entry, actions }: LogEntryItemProps) {
         </ul>
         {link && (
           <p className="log-link">
-            {/* No space before the arrow: .text-link's hover underline would run under it */}
             <a className="text-link" href={link.href}>
               {link.label}<span aria-hidden="true">→</span>
             </a>

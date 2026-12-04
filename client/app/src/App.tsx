@@ -1,7 +1,4 @@
-/*
- * Routes. The basename is the site root, so the app also catches unknown URLs
- * (GitHub Pages serves the app as 404.html) and shows its Not Found page.
- */
+// Routes. GitHub Pages serves the app as 404.html, so unknown URLs land on NotFound.
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import AuthProvider from './auth/AuthProvider';
 import Layout from './components/Layout';
@@ -25,7 +22,6 @@ export default function App() {
               <Route path="projects" element={<Projects />} />
               <Route path="projects/:id" element={<ProjectDetail />} />
               <Route path="log" element={<LearningLog />} />
-              {/* Sign-in for editing the learning log: not linked anywhere */}
               <Route path="login" element={<SignIn />} />
             </Route>
             <Route path="*" element={<NotFound />} />

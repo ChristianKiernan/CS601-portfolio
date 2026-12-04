@@ -14,9 +14,6 @@ CREATE TABLE IF NOT EXISTS projects (
   created_at  timestamptz NOT NULL DEFAULT now()
 );
 
--- Tables created before the image column existed
-ALTER TABLE projects ADD COLUMN IF NOT EXISTS image jsonb;
-
 CREATE TABLE IF NOT EXISTS log_entries (
   id          text PRIMARY KEY CHECK (id ~ '^[a-z0-9-]+$'),
   -- "YYYY-MM-DD", or "YYYY-MM" when only the month is known. ISO text sorts correctly.

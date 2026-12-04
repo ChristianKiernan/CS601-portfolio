@@ -1,19 +1,14 @@
-/*
- * /app/projects/:id: one project's diagram, highlights and tech, plus live GitHub stats.
- * Uses the same cached fetch as the list, so coming from the list costs no new request.
- */
+// /app/projects/:id: one project's diagram, highlights and tech, plus live GitHub stats.
 import { Link, useParams } from 'react-router';
-import { assetUrl } from '../assetUrl';
 import Icon from '../components/Icon';
 import PageHero from '../components/PageHero';
 import RepoStats from '../components/RepoStats';
-import { PROJECTS_URL, isProjectList } from '../data';
+import { PROJECTS_URL, assetUrl, isProjectList } from '../data';
 import { useFetch } from '../hooks/useFetch';
 
 function BackLink() {
   return (
     <p className="back-link">
-      {/* No space after the arrow: .text-link's hover underline would run under it */}
       <Link className="text-link text-link-back" to="/app/projects">
         <span aria-hidden="true">←</span>All projects
       </Link>
@@ -64,11 +59,6 @@ export default function ProjectDetail() {
         {project.summary}
       </PageHero>
 
-      {/*
-        * Two columns from 960px (project.css): the diagram and "What I did" on the left,
-        * Tech and GitHub in a sidebar beside them. On phones: diagram, What I did, Tech,
-        * GitHub, then the back link.
-        */}
       <div className="container app-page project-detail">
         <div className="project-main">
           {image && (

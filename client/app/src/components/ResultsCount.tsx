@@ -1,7 +1,4 @@
-/*
- * Shared component for showing how many results are currently displayed, out of the total number of results,
- * and which tag is being filtered on (if any).
- */
+// e.g. "Showing 3 of 12 entries tagged “Java”": shared by Projects and the Learning Log.
 type ResultsCountProps = {
   shown: number;
   total: number;
