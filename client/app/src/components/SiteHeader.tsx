@@ -1,7 +1,7 @@
 /*
  * Same markup and classes as the main pages' header, so layout.css styles both.
- * Links to the plain-HTML pages are ordinary <a> tags (full page loads);
- * Projects, Learning Log and Admin are NavLinks, which set aria-current="page" when active.
+ * Links to the plain-HTML pages are ordinary <a> tags (e.g. full page loads);
+ * Projects, Learning Log and Admin are NavLinks
  */
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router';

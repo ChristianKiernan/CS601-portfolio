@@ -80,11 +80,8 @@ export default function ProjectDetail() {
                 height={image.height}
                 decoding="async"
               />
-              <figcaption>
-                How it fits together.
-                <span className="figure-zoom">
-                  {' '}<a href={assetUrl(image.full)}>Open the diagram full size</a>
-                </span>
+              <figcaption className="figure-zoom">
+                <a href={assetUrl(image.full)}>Open the diagram full size</a>
               </figcaption>
             </figure>
           )}

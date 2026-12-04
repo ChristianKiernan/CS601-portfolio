@@ -21,7 +21,7 @@
     <rect x="920" y="235" width="230" height="130" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
     <text x="1035.0" y="295.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Origin server</text>
     <text x="1035.0" y="329.0" text-anchor="middle" font-size="19" fill="#58635c">the real API</text>
-    <rect x="470" y="470" width="260" height="130" rx="16" fill="#fbeee0" stroke="#c4701f" stroke-width="3"/>
+    <rect x="470" y="470" width="260" height="130" rx="16" fill="#ffffff" stroke="#c4701f" stroke-width="3"/>
     <text x="600.0" y="518.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Response cache</text>
     <text x="600.0" y="552.0" text-anchor="middle" font-size="19" fill="#58635c">in memory</text>
     <text x="600.0" y="578.0" text-anchor="middle" font-size="19" fill="#58635c">optional disk persistence</text>
@@ -41,6 +41,5 @@
     <text x="916" y="526" font-size="18" fill="#1f2a24">Cache hit: no trip to the origin</text>
     <line x1="860" y1="554" x2="904" y2="554" stroke="#7a827c" stroke-width="3"/>
     <text x="916" y="560" font-size="18" fill="#1f2a24">Cache miss</text>
-    <text x="60" y="650" font-size="18" fill="#58635c">Covered by 21 unit tests (JUnit 5, Mockito): caching, persistence and error handling.</text>
   </g>
 </svg>

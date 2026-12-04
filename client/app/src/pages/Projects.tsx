@@ -38,7 +38,7 @@ export default function Projects() {
       <PageHero title="Projects">
         Things I've built and contributed to, with the code behind them.
       </PageHero>
-      <div className="container app-page projects-page">{content}</div>
+      <div className="container app-page">{content}</div>
     </>
   );
 }

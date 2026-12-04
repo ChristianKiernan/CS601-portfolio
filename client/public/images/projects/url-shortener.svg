@@ -18,7 +18,7 @@
     <text x="600.0" y="303.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Spring Boot API</text>
     <text x="600.0" y="337.0" text-anchor="middle" font-size="19" fill="#58635c">Java 21</text>
     <text x="600.0" y="363.0" text-anchor="middle" font-size="19" fill="#58635c">base-62 short codes</text>
-    <rect x="890" y="70" width="260" height="140" rx="16" fill="#fbeee0" stroke="#c4701f" stroke-width="3"/>
+    <rect x="890" y="70" width="260" height="140" rx="16" fill="#ffffff" stroke="#c4701f" stroke-width="3"/>
     <text x="1020.0" y="135.0" text-anchor="middle" font-size="27" font-weight="700" fill="#1f2a24">Redis</text>
     <text x="1020.0" y="169.0" text-anchor="middle" font-size="19" fill="#58635c">code → URL cache</text>
     <rect x="890" y="430" width="260" height="140" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
@@ -38,6 +38,5 @@
     <text x="116" y="566" font-size="18" fill="#1f2a24">Cache hit: the fast path (p99 −61%)</text>
     <line x1="60" y1="594" x2="104" y2="594" stroke="#7a827c" stroke-width="3"/>
     <text x="116" y="600" font-size="18" fill="#1f2a24">Cache miss</text>
-    <text x="60" y="650" font-size="18" fill="#58635c">New links: POST /shorten makes a base-62 code, retries on a collision, and saves it in PostgreSQL.</text>
   </g>
 </svg>

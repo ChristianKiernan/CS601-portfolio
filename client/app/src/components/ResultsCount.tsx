@@ -1,6 +1,6 @@
 /*
- * "Showing 2 of 3 projects tagged “Java”". A live region, so screen readers hear it
- * after each filter change. Shared by the project list and the learning log.
+ * Shared component for showing how many results are currently displayed, out of the total number of results,
+ * and which tag is being filtered on (if any).
  */
 type ResultsCountProps = {
   shown: number;

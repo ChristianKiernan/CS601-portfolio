@@ -1,7 +1,6 @@
 /*
  * /app/login (the "Admin" nav link): sign in to edit the learning log.
- * An uncontrolled form: the browser keeps the password field's value, and the
- * component reads it once, on submit, through a ref (no state per keystroke).
+  * The learning log is a private part of the site, so it needs a password.
  */
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -86,7 +85,7 @@ export default function SignIn() {
 
   return (
     <>
-      <PageHero eyebrow="Admin" title="Sign in">
+      <PageHero title="Sign In">
         For editing the learning log.
       </PageHero>
       <div className="container app-page">

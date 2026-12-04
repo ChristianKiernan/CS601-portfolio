@@ -3,25 +3,6 @@
  * with the Learning Log, so they live in components.css.
  */
 
-/* Filter and count, centered like the hero above them */
-.projects-page [role="group"],
-.projects-page .results-count {
-  text-align: center;
-}
-
-.projects-page .filter-list {
-  justify-content: center;
-}
-
-/* base.css caps <p> at 65ch, so center the boxes too, not just their text */
-.projects-page .filter-label {
-  margin: 0 auto var(--space-2);
-}
-
-.projects-page .results-count {
-  margin: var(--space-6) auto var(--space-8);
-}
-
 /* Card grid: 1 column on phones, 2 from 600px, 3 from 960px */
 .project-grid {
   display: grid;

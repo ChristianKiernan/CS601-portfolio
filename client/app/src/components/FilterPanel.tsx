@@ -15,7 +15,7 @@ export default function FilterPanel({ tags, selected, onSelect }: FilterPanelPro
   ];
 
   return (
-    <div role="group" aria-labelledby="filter-label">
+    <div className="filter-panel" role="group" aria-labelledby="filter-label">
       <p id="filter-label" className="filter-label">Filter by tag</p>
       <ul className="filter-list" role="list">
         {options.map(({ label, value }) => (

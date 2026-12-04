@@ -8,7 +8,7 @@ import { config } from '../config.ts';
 
 export const pool = new pg.Pool({
   connectionString: config.databaseUrl, // Neon's URL includes sslmode=verify-full
-  max: 5, // small: free hosted databases limit connections
+  max: 5, // small: limited connections
 });
 
 /**

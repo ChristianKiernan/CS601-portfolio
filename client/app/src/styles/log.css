@@ -183,6 +183,7 @@
 /* Sign-in page */
 .signin-card {
   max-width: 26rem;
+  margin-inline: auto; /* under the centered heading */
 }
 
 .signin-form {

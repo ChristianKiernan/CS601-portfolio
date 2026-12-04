@@ -1,7 +1,6 @@
 /*
  * The centered hero every inner page starts with: optional eyebrow, h1, and an intro
- * line (styles: .page-hero in components.css). Also sets the document title, since
- * the app is a single HTML page.
+ * line (styles: .page-hero in components.css). Also sets the document title
  */
 import { useEffect, type ReactNode } from 'react';
 

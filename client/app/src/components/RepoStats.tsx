@@ -1,6 +1,7 @@
 /*
  * Live stats for one GitHub repository (the external API on the detail page).
- * GitHub limits visitors to 60 requests an hour, so a failure shows a plain repo link instead.
+ * GitHub limits visitors to 60 requests an hour, so in the case of potential failure,
+ * a plain repo link is shown instead.
  */
 import { isRepoStats, repoStatsUrl } from '../data';
 import { useFetch } from '../hooks/useFetch';

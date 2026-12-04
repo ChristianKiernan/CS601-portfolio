@@ -1,11 +1,11 @@
 /*
- * Generic data-fetching hook: useFetch<Project[]>(url) → loading | error | success.
+ * Generic data-fetching hook: useFetch<Project[]>(url) results in loading | error | success.
  * Responses are cached per URL for the visit.
  * After a change (e.g. a new log entry), invalidate(url) refetches it everywhere it's shown.
  */
 import { useEffect, useRef, useState } from 'react';
 
-// A discriminated union: check `status` before reading `data` or `error`
+// A discriminated union: check status before reading data or error
 type FetchState<T> =
   | { status: 'loading' }
   | { status: 'error'; error: Error }

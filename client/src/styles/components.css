@@ -40,12 +40,13 @@
 }
 
 /*
- * Inner-page hero band: eyebrow + h1 + a line or two, centered.
+ * Inner-page hero band: eyebrow + h1 + a line or two, centered and kept slim
+ * so the content starts high (the Résumé's fuller band is in resume.css).
  * The container centers each child as a box; text-align alone can't,
  * because base.css caps <p> at 65ch and .eyebrow is display: flex.
  */
 .page-hero {
-  padding-block: var(--space-10);
+  padding-block: var(--space-6);
   background-image: linear-gradient(115deg, var(--hero-start), var(--hero-end));
   border-bottom: 1px solid var(--border);
 }
@@ -54,8 +55,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   text-align: center; /* for lines that wrap */
+}
+
+.page-hero h1 {
+  font-size: var(--font-size-3xl);
 }
 
 .page-hero > .container > * {
@@ -237,8 +242,13 @@
  * selected is exactly what screen readers announce as pressed.
  * Shared by the project list and the learning log.
  */
+/* Centered under the centered page heading */
+.filter-panel {
+  text-align: center;
+}
+
 .filter-label {
-  margin: 0 0 var(--space-2);
+  margin: 0 auto var(--space-2); /* auto: base.css caps <p> at 65ch, so center the box too */
   color: var(--muted);
   font-size: var(--font-size-sm);
   font-weight: 600;
@@ -247,6 +257,7 @@
 .filter-list {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2);
 }
 
@@ -277,7 +288,8 @@
 
 /* "Showing 3 of 12 entries": a live region under the filter */
 .results-count {
-  margin: var(--space-6) 0 var(--space-4);
+  margin: var(--space-6) auto var(--space-8);
+  text-align: center;
   color: var(--muted);
   font-size: var(--font-size-sm);
 }

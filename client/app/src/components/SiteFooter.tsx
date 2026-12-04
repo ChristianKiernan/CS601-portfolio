@@ -11,7 +11,7 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="container site-footer-inner">
-        <p>Open to backend &amp; full-stack roles · Graduating Jan 2027</p>
+        <p>Open to backend and full-stack roles · Graduating Jan 2027</p>
         <ul className="social-links" role="list">
           {LINKS.map(({ href, icon, label }) => (
             <li key={icon}>

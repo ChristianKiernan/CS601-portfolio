@@ -29,6 +29,19 @@
   display: none;
 }
 
+/* The Résumé band holds the contact line and download button, so it keeps the fuller size */
+.resume-hero {
+  padding-block: var(--space-10);
+}
+
+.resume-hero > .container {
+  gap: var(--space-3);
+}
+
+.resume-hero h1 {
+  font-size: var(--font-size-4xl);
+}
+
 .resume-hero .resume-download {
   margin-top: var(--space-2); /* .page-hero zeroes child margins; a little extra air above the button */
 }
@@ -56,11 +69,6 @@
 
 .resume-col + .resume-col {
   margin-top: var(--space-12);
-}
-
-/* Cards size their insides by their own width, not the screen's (see Skills) */
-.resume-section {
-  container-type: inline-size;
 }
 
 .resume-section .ribbon {
@@ -167,8 +175,11 @@
   margin: 0;
 }
 
-/* Label beside the chips once the card itself is wide enough */
-@container (width >= 28rem) {
+/*
+ * Label beside the chips while the Skills card is full width (600-959px, and
+ * on paper). From 960px it sits in the narrow side column, so they stack.
+ */
+@media (37.5em <= width < 60em), print {
   .skill-groups > div {
     display: grid;
     grid-template-columns: 8rem minmax(0, 1fr);

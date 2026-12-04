@@ -19,7 +19,7 @@
     <text x="359.0" y="265.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a24">Build feature</text>
     <text x="359.0" y="299.0" text-anchor="middle" font-size="16" fill="#58635c">Python CLI</text>
     <path d="M457.0 270 L498.0 270" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
-    <rect x="502.0" y="200" width="196" height="140" rx="16" fill="#fbeee0" stroke="#c4701f" stroke-width="3"/>
+    <rect x="502.0" y="200" width="196" height="140" rx="16" fill="#ffffff" stroke="#2f5d4a" stroke-width="3"/>
     <text x="600.0" y="265.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a24">Unit tests</text>
     <text x="600.0" y="299.0" text-anchor="middle" font-size="16" fill="#58635c">15 new tests</text>
     <path d="M698.0 270 L739.0 270" fill="none" stroke="#7a827c" stroke-width="3" marker-end="url(#arrow)"/>
@@ -33,6 +33,5 @@
     <path d="M1082.0 340 C1082.0 500 118.0 500 118.0 344" fill="none" stroke="#c4701f" stroke-width="4" marker-end="url(#arrow-hot)"/>
     <text x="600.0" y="505" text-anchor="middle" font-size="19" font-weight="700" fill="#c4701f" stroke="#fbfaf7" stroke-width="7" paint-order="stroke">repeated for 3 features</text>
     <text x="600.0" y="120" text-anchor="middle" font-size="22" fill="#58635c">spaced-repetition-learning · a Python CLI for practicing data structures and algorithms</text>
-    <text x="60" y="650" font-size="18" fill="#58635c">Coverage stayed at 87% after adding the new features and their tests.</text>
   </g>
 </svg>
