@@ -7,6 +7,7 @@ const CONTACT_ENDPOINT = `${import.meta.env.VITE_API_URL ?? ''}/api/contact`;
 const REQUEST_TIMEOUT_MS = 15000; // Free API hosts can take a while to wake up
 
 // Email pattern from the HTML Living Standard, plus a dot in the domain (same as the server)
+// https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address
 const EMAIL_PATTERN = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 const TWO_LETTERS_PATTERN = /\p{L}.*\p{L}/u; // two letters in any alphabet

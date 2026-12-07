@@ -10,6 +10,7 @@ const NAME_MAX = 100;
 const EMAIL_MAX = 254;
 
 // Email pattern from the HTML Living Standard (same as the form), plus a dot in the domain
+// https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address
 const EMAIL_PATTERN = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 const TWO_LETTERS_PATTERN = /\p{L}.*\p{L}/u; // two letters in any alphabet
 
