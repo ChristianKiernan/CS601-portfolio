@@ -320,7 +320,7 @@ Six content pages (Home, Journey, Resume, Contact, Projects, Learning Log) plus 
 ## Validation
 - **Build:** `npm run build` (type check + Vite) and `npm run typecheck` in `server/` both finish with no errors.
 - **HTML:** [W3C Nu HTML Checker](https://validator.w3.org/nu/), no errors on any page. The React pages were checked as rendered HTML (copied from DevTools after the app has loaded), since `app/index.html` is only an empty shell.
-- **CSS:** [W3C CSS Validation Service](https://jigsaw.w3.org/css-validator/), no errors. Its only warnings are its standard note that it can't check custom properties (`var(--...)`) ahead of time.
+- **CSS:** [W3C CSS Validation Service](https://jigsaw.w3.org/css-validator/), no errors. The only warnings are its standard note that it can't check custom properties (`var(--...)`) ahead of time, a `-webkit-` prefix that Vite adds during the build, and three hover and selected states that set the background and border to the same color on purpose.
 - **Browsers:** tested in Chrome and Firefox, at phone, tablet and desktop widths.
 
 ## Credits
