@@ -87,7 +87,7 @@ export default function ProjectDetail() {
         </div>
 
         <div className="project-side">
-          <section className="ribbon-card tone-3" aria-labelledby="tech-title">
+          <section className="ribbon-card tone-1" aria-labelledby="tech-title">
             <h2 className="ribbon" id="tech-title">Tech</h2>
             <ul className="chip-list" role="list">
               {project.tech.map((item) => (
@@ -96,7 +96,7 @@ export default function ProjectDetail() {
             </ul>
           </section>
 
-          <aside className="ribbon-card tone-3" aria-labelledby="repo-title">
+          <aside className="ribbon-card tone-1" aria-labelledby="repo-title">
             <h2 className="ribbon" id="repo-title">On GitHub</h2>
             <RepoStats repo={project.repo} />
             <a className="button button-secondary button-block" href={`https://github.com/${project.repo}`}>

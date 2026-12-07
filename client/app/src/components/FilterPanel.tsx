@@ -1,5 +1,5 @@
 /*
- * Tag filter for the project list. It holds no state: the parent (Projects) owns the
+ * Tag filter for the Learning Log. It holds no state: the parent (LearningLog) owns the
  * selected tag and passes it down, and this component reports clicks back up (lifted state).
  */
 type FilterPanelProps = {

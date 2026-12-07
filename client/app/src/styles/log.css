@@ -1,6 +1,6 @@
 /*
  * Learning Log and Sign-in pages. One centered column: editor bar, filter, then
- * one .ribbon-card per year (components.css), colored by .tone-cycle.
+ * one .ribbon-card per year (components.css).
  */
 
 /* One centered column for everything on the page */
@@ -84,7 +84,7 @@
   transform: translateY(-3px);
 }
 
-/* Editing (signed in only): white panels with a copper top edge, so they read as tools, not entries */
+/* Editing (signed in only): white panels with a copper top edge */
 .editor-bar {
   display: flex;
   flex-wrap: wrap;
@@ -110,7 +110,7 @@
 }
 
 .editor-status:focus {
-  outline: none; /* focused by script so screen readers read it; it's not interactive */
+  outline: none; /* focused by script so screen readers read it */
 }
 
 .log-form {

@@ -104,8 +104,8 @@
   }
 
   /*
-   * Each stage spans two rows and the second starts one row down, so every
-   * card begins partway down the one before it, however many stages there are.
+   * Each stage spans two rows and the second starts one row down. The result is that every
+   * card begins partway down the one before it, regarless of the amount of many stages.
    */
   .stage {
     grid-row: span 2;

@@ -45,7 +45,7 @@
   border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
 }
 
-/* Keyboard focus on the title link shows on the whole card, which is the click target */
+/* Keyboard focus on the title link shows on the whole card */
 .project-card:has(a:focus-visible) {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
@@ -96,7 +96,7 @@
 /*
  * Detail page. Phone: everything stacks. From 960px: the diagram and
  * "What I did" on the left, Tech and GitHub in a sidebar beside them,
- * so nothing is very wide and the key facts are near the top.
+ * so nothing is too wide and key facts are near the top.
  */
 .project-detail {
   display: grid;
@@ -147,7 +147,7 @@
 
 /*
  * "Open full size" only where the diagram is drawn small. From 1200px the left
- * column gives it about 740px, wide enough to read in place.
+ * column gives it about 740px (wide enough to read in place).
  */
 @media (width >= 75em) {
   .figure-zoom {

@@ -1,18 +1,11 @@
-/*
- * /app/projects: the project list with a tag filter.
- * This page owns the filter state (lifted state) and shares it with two sibling children:
- * FilterPanel shows and changes it, ProjectList uses it to choose which cards to show.
- */
-import { useState } from 'react';
-import FilterPanel from '../components/FilterPanel';
+// /app/projects: the project list.
 import PageHero from '../components/PageHero';
 import ProjectList from '../components/ProjectList';
-import { PROJECTS_URL, isProjectList, tagsByUse } from '../data';
+import { PROJECTS_URL, isProjectList } from '../data';
 import { useFetch } from '../hooks/useFetch';
 
 export default function Projects() {
   const state = useFetch(PROJECTS_URL, isProjectList);
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   let content;
   if (state.status === 'loading') {
@@ -25,12 +18,7 @@ export default function Projects() {
       </p>
     );
   } else {
-    content = (
-      <>
-        <FilterPanel tags={tagsByUse(state.data)} selected={selectedTag} onSelect={setSelectedTag} />
-        <ProjectList projects={state.data} selectedTag={selectedTag} />
-      </>
-    );
+    content = <ProjectList projects={state.data} />;
   }
 
   return (

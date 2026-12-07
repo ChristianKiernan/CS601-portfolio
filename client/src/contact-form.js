@@ -2,7 +2,7 @@ const MESSAGE_MIN = 20;
 const MESSAGE_MAX = 2000;
 const EMAIL_ADDRESS = 'clkiernan1@gmail.com';
 
-// VITE_API_URL is the API's address; without it the request fails and the email fallback shows
+// VITE_API_URL is the API's address. Without it the request fails and the email fallback shows
 const CONTACT_ENDPOINT = `${import.meta.env.VITE_API_URL ?? ''}/api/contact`;
 const REQUEST_TIMEOUT_MS = 15000; // Free API hosts can take a while to wake up
 
@@ -97,7 +97,7 @@ function createCheckBadge() {
     return svg;
 }
 
-// "← Back to the home page", shown under the result whether it was sent or not
+// "Back to the home page" link, shown under the result whether it was sent or not
 function createHomeLink() {
     const arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
@@ -210,7 +210,7 @@ function updateBostonTime() {
     bostonTime.textContent = `It's ${bostonFormatter.format(new Date())} in Boston.`;
 }
 
-// JS validates the form, so turn off the browser's own messages (without JS, CSS hides the form)
+// JS validates the form, so turn off the browser's messages (without JS, CSS hides the form)
 form.noValidate = true;
 
 form.addEventListener('submit', handleSubmit);

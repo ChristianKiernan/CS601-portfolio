@@ -118,10 +118,8 @@ textarea {
   border: 0;
 }
 
-/*
- * Icons (sprite in public/icons.svg). stroke/fill are inherited into the <use>
- * shadow tree, so one rule styles every line icon and it follows the text color.
- */
+
+/* Icons (sprite in public/icons.svg).*/
 .icon {
   width: var(--size-icon-md);
   height: var(--size-icon-md);
@@ -139,10 +137,8 @@ textarea {
   stroke: none;
 }
 
-/*
- * The hidden attribute always wins, even over a component's display rule
- * (e.g. .js .contact-form { display: grid })
- */
+
+/* The hidden attribute always dominates */
 [hidden] {
   display: none !important;
 }

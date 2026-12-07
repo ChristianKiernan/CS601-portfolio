@@ -1,6 +1,6 @@
 /*
- * Where the app's data comes from, and runtime checks for it. With VITE_API_URL set the app
- * reads the API; without it, the same data from static JSON, so the site works with no server.
+ * If VITE_API_URL is set, the app reads from the API; otherwise, it uses static JSON data,
+ * allowing the site to work without a server.
  */
 import type { LogEntry, Project } from '../../../shared/types.ts';
 
@@ -9,7 +9,7 @@ export const API_URL: string | undefined = import.meta.env.VITE_API_URL || undef
 export const PROJECTS_URL = API_URL ? `${API_URL}/api/projects` : `${import.meta.env.BASE_URL}data/projects.json`;
 export const LOG_URL = API_URL ? `${API_URL}/api/log` : `${import.meta.env.BASE_URL}data/learning-log.json`;
 
-// A path inside public/ (e.g. "images/a.svg") with the site's base path, which Vite doesn't add in JSX
+// A path inside public/ (e.g. "images/a.svg") with the site's base path
 export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 const isStringArray = (value: unknown): value is string[] =>
@@ -28,7 +28,7 @@ function isProject(value: unknown): value is Project {
 
 export const isProjectList = (value: unknown): value is Project[] => Array.isArray(value) && value.every(isProject);
 
-const DATE_PATTERN = /^\d{4}-\d{2}(-\d{2})?$/; // "2025-05" or "2025-05-12"
+const DATE_PATTERN = /^\d{4}-\d{2}(-\d{2})?$/; // "2026-06" or "2026-06-12"
 
 function isLogEntry(value: unknown): value is LogEntry {
   if (typeof value !== 'object' || value === null) return false;
@@ -44,7 +44,7 @@ function isLogEntry(value: unknown): value is LogEntry {
 
 export const isLogList = (value: unknown): value is LogEntry[] => Array.isArray(value) && value.every(isLogEntry);
 
-// Every tag across the items, most used first (ties keep their first-seen order)
+// Every tag across the items, most used first (ties maintained in first-seen order)
 export function tagsByUse(items: { tags: string[] }[]): string[] {
   const counts = new Map<string, number>();
   items.flatMap((item) => item.tags).forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1));

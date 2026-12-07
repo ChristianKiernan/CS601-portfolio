@@ -139,10 +139,7 @@ main > section {
   }
 }
 
-/*
- * Under 600px with JS: hamburger + dropdown. Without JS the
- * wrapped row above stays, so every link is still reachable.
- */
+/* Under 600px with JS: stacked layout + dropdown. */
 @media (width < 37.5em) {
   .js .site-nav {
     order: 0;

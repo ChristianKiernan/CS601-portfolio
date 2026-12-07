@@ -187,7 +187,7 @@
   }
 }
 
-/* Print: black on white, just the résumé */
+/* Print: black on white, just the resume */
 @media print {
   /* High-contrast values for paper */
   :root {
@@ -238,7 +238,7 @@
     padding-inline: 0;
   }
 
-  /* On paper links can't be clicked, so show the real addresses */
+  /* Show the real addresses */
   .contact-label {
     display: none;
   }

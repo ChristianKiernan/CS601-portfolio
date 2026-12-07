@@ -33,10 +33,7 @@
 
   --focus: var(--accent-text);
 
-  /*
-   * Tones: the colors ribbon cards cycle through (Journey stages, Resume
-   * sections). Each --on-tone passes 4.5:1 on its tone.
-   */
+  /* Tones: the colors ribbon cards cycle through (Journey stages, Resume sections) */
   --tone-1: #2f5d4a;              /* forest */
   --on-tone-1: #ffffff;           /* 7.5:1 */
   --tone-2: var(--accent);        /* copper */
@@ -59,18 +56,12 @@
   --shadow-curl: rgb(19 38 30 / 0.16);                     /* curved shadow under ribbon cards */
   --glow: rgb(224 145 63 / 0.28); /* Home hero radial glow, copper */
 
-  /*
-   * Hero band gradient (.page-hero): copper fading to forest. Across the whole
-   * band --text is 11.9:1, --muted and --accent-text 5.0:1, --link 6.0:1.
-   */
+
+  /* Hero band gradient (.page-hero): copper fading to forest.*/
   --hero-start: #f8e3cc;   /* soft copper */
   --hero-end: #dde9e1;     /* soft forest */
 
-  /*
-   * Page background washes: two soft radial glows over --bg (see layout.css).
-   * At their strongest point every text color still passes 4.5:1
-   * (--muted 5.0:1, --accent-text 4.9:1).
-   */
+  /* Page background washes: two soft radial glows over --bg (see layout.css).*/
   --bg-wash-warm: rgb(224 145 63 / 0.16);  /* copper, top left */
   --bg-wash-cool: rgb(47 93 74 / 0.10);    /* forest, bottom right */
 

@@ -232,13 +232,12 @@
 
 /* Or pick one tone directly */
 .tone-1 { --tone: var(--tone-1); --on-tone: var(--on-tone-1); }
-.tone-3 { --tone: var(--tone-3); --on-tone: var(--on-tone-3); }
 
 /*
  * Tag filter (FilterPanel in the React app): a row of pill toggle buttons.
  * The selected one is solid forest, driven by aria-pressed, so what looks
  * selected is exactly what screen readers announce as pressed.
- * Shared by the project list and the learning log.
+ * Used by the Learning Log.
  */
 /* Centered under the centered page heading */
 .filter-panel {
@@ -398,9 +397,8 @@
 }
 
 /*
- * Set by the form scripts; the error text below the field carries the
- * meaning, so color isn't the only signal. The inset shadow makes the
- * border thicker without shifting the layout.
+ * Set by the form scripts. Includes error text below each field.
+ * The inset shadow makes the border thicker without shifting the layout.
  */
 .field [aria-invalid="true"] {
   border-color: var(--error);

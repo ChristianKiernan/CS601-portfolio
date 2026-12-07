@@ -1,4 +1,4 @@
-// e.g. "Showing 3 of 12 entries tagged “Java”": shared by Projects and the Learning Log.
+// e.g. "Showing 3 of 12 entries tagged “Java”" on the Learning Log.
 type ResultsCountProps = {
   shown: number;
   total: number;

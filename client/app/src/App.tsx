@@ -1,4 +1,4 @@
-// Routes. GitHub Pages serves the app as 404.html, so unknown URLs land on NotFound.
+// Routes. GitHub Pages serves the app as 404.html, so unknown URLs resolve to NotFound.
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import AuthProvider from './auth/AuthProvider';
 import Layout from './components/Layout';
@@ -8,7 +8,7 @@ import LearningLog from './pages/LearningLog';
 import NotFound from './pages/NotFound';
 import SignIn from './pages/SignIn';
 
-// BASE_URL is "/CS601-portfolio/"; the router wants it without the trailing slash
+// BASE_URL is "/CS601-portfolio/"
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export default function App() {

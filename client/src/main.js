@@ -3,7 +3,7 @@ import { initMenu } from './nav.js';
 
 initMenu();
 
-// Footer year. The HTML already says 2026, so it's correct with JS off too.
+// Footer year
 document.querySelectorAll('.js-year').forEach((el) => {
     el.textContent = new Date().getFullYear();
 });
