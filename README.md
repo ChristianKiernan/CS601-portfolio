@@ -348,7 +348,7 @@ Beyond the course materials, I used:
 - **Deploy workflow** (`.github/workflows/deploy.yml`): adapted from GitHub's [Pages starter workflow](https://github.com/actions/starter-workflows/blob/main/pages/static.yml).
 - **`.gitignore`:** GitHub's [Node.gitignore](https://github.com/github/gitignore/blob/main/Node.gitignore) template.
 
-I used Claude Code to review my code against best practices, to help with debugging and refactoring, to help generate ideas and to write content for this README file, and to do final checks to ensure that my site meets the project requirements. I also used Claude to generate the diagrams for my backend projects on my Projects page.
+I used Claude Code to review my code against best practices, to help with debugging and refactoring, to help generate ideas for this README file, and to do final checks to ensure that my site meets the project requirements. I also used Claude to generate the diagrams for my backend projects on my Projects page.
 
 ### Assets
 - **UI icons** (menu, close, check, download): [Tabler Icons](https://tabler.io/icons), MIT License, © Paweł Kuna.
