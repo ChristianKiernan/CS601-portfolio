@@ -25,7 +25,7 @@
     "date": "2025-03-13",
     "title": "Problem Solving with Algorithms and Data Structures",
     "note": "Worked through the textbook's recursion, sorting, trees and graphs. About 51 hours.",
-    "tags": ["Algorithms", "Python", "Self-study"]
+    "tags": ["Data Structures", "Algorithms", "Python", "Self-study"]
   },
   {
     "id": "odin-foundations",
@@ -61,22 +61,22 @@
     "date": "2026-02",
     "title": "IBM Java Developer Professional Certificate",
     "note": "Finished a 14-course program covering Java, Spring Boot, Docker, REST APIs and cloud deployment.",
-    "tags": ["Java", "Backend"]
+    "tags": ["Java", "Backend", "Cloud Deployment"]
   },
   {
     "id": "ssc-internship",
     "date": "2026-06",
     "title": "Software Engineer Intern at SS&C Intralinks",
     "note": "Built a change-data-capture connector in Java that streams PostgreSQL changes into Kafka.",
-    "tags": ["Java", "Backend", "Work"],
-    "link": { "label": "See my résumé", "href": "/CS601-portfolio/resume.html" }
+    "tags": ["Java", "Backend", "Kafka"],
+    "link": { "label": "See my resume", "href": "/CS601-portfolio/resume.html" }
   },
   {
     "id": "portfolio-site",
     "date": "2026-11",
     "title": "Building this portfolio",
     "note": "For Frontend Web Development: semantic HTML, hand-written responsive CSS, DOM scripting, and React with TypeScript for these app pages.",
-    "tags": ["M.S.", "HTML & CSS", "JavaScript", "React"],
+    "tags": ["M.S.", "HTML & CSS", "JavaScript", "TypeScript", "React"],
     "link": { "label": "View the code", "href": "https://github.com/ChristianKiernan/CS601-portfolio" }
   }
 ]

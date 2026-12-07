@@ -15,7 +15,7 @@ type FetchState<T> =
  */
 export function useFetch<T>(url: string, isValid: (value: unknown) => value is T) {
   const [state, setState] = useState<FetchState<T>>({ status: 'loading' });
-  const [version, setVersion] = useState(0); // bumped by reload()
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     let active = true; // ignore results that arrive after the component moved on
